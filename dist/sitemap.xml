@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://madhugrains.com/</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://madhugrains.com/images/logo.png</image:loc>
+      <image:title>Madhu Grains Logo</image:title>
+    </image:image>
+  </url>
+
+  <!-- Products Page -->
+  <url>
+    <loc>https://madhugrains.com/products</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- About Page -->
+  <url>
+    <loc>https://madhugrains.com/about</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Contact Page -->
+  <url>
+    <loc>https://madhugrains.com/contact</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Individual Product Pages -->
+  <url>
+    <loc>https://madhugrains.com/products/atta</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://madhugrains.com/images/products/atta.jpg</image:loc>
+      <image:title>Premium Atta - Wheat Flour</image:title>
+      <image:caption>Premium quality whole wheat flour from Madhu Grains</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://madhugrains.com/products/rice</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://madhugrains.com/images/products/rice.jpg</image:loc>
+      <image:title>Premium Rice - Basmati</image:title>
+      <image:caption>Long grain aromatic basmati rice from Madhu Grains</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://madhugrains.com/products/besan</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://madhugrains.com/images/products/besan.jpg</image:loc>
+      <image:title>Besan - Gram Flour</image:title>
+      <image:caption>Fine quality gram flour from Madhu Grains</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://madhugrains.com/products/dal</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://madhugrains.com/images/products/dal.jpg</image:loc>
+      <image:title>Chana Dal - Gram Dal</image:title>
+      <image:caption>Premium quality chana dal from Madhu Grains</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://madhugrains.com/products/daliya</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://madhugrains.com/images/products/daliya.jpg</image:loc>
+      <image:title>Daliya - Broken Wheat</image:title>
+      <image:caption>Nutritious broken wheat from Madhu Grains</image:caption>
+    </image:image>
+  </url>
+
+</urlset>

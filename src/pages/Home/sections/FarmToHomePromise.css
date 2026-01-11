@@ -1,0 +1,191 @@
+/* ============================================
+   Farm to Home Promise Section Styles
+   ============================================ */
+
+.farm-to-home {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Process Steps */
+.process-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-8);
+  margin-bottom: var(--spacing-16);
+}
+
+.process-step {
+  position: relative;
+  text-align: center;
+  padding: var(--spacing-6);
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+}
+
+.process-step:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-xl);
+}
+
+.step-icon-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: var(--spacing-4);
+}
+
+.step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--color-primary-green) 0%, var(--color-primary-green-light) 100%);
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  margin: 0 auto;
+}
+
+.step-number {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--color-golden-wheat);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+}
+
+.step-connector {
+  display: none;
+}
+
+.step-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-gray-800);
+  margin-bottom: var(--spacing-2);
+}
+
+.step-description {
+  font-size: var(--text-sm);
+  color: var(--color-gray-500);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+/* Promises Section */
+.promises-section {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-8);
+  box-shadow: var(--shadow-lg);
+}
+
+.promises-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-green);
+  text-align: center;
+  margin-bottom: var(--spacing-6);
+}
+
+.promises-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-4);
+}
+
+.promise-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  background-color: var(--color-cream);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-gray-700);
+  transition: all var(--transition-fast);
+}
+
+.promise-item:hover {
+  background-color: var(--color-beige);
+  transform: translateX(5px);
+}
+
+.promise-icon {
+  color: var(--color-primary-green);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   Responsive Styles
+   ============================================ */
+
+@media (min-width: 640px) {
+  .process-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .promises-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .process-steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-6);
+  }
+
+  .process-step {
+    position: relative;
+  }
+
+  .step-connector {
+    display: block;
+    position: absolute;
+    top: 60px;
+    right: -40px;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-golden-wheat) 0%, var(--color-golden-wheat-light) 100%);
+    z-index: 1;
+  }
+
+  .step-connector::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid var(--color-golden-wheat-light);
+  }
+
+  .process-step:last-child .step-connector {
+    display: none;
+  }
+
+  .promises-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .promises-section {
+    padding: var(--spacing-10);
+  }
+}
