@@ -1,0 +1,363 @@
+/* Visitor Popup Styles */
+.visitor-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Close animation for overlay */
+.visitor-popup-overlay.visitor-popup-closing {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.visitor-popup {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  overflow: hidden;
+  animation: popIn 0.4s ease forwards;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Exit animation for popup */
+.visitor-popup.visitor-popup-exit {
+  animation: popOut 0.3s ease forwards;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+}
+
+/* Mini Icon - Positioned above chatbot icon */
+.visitor-mini-icon {
+  position: fixed;
+  bottom: 140px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C29200, #DAA520);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 15px rgba(194, 146, 0, 0.4);
+  z-index: 1050;
+  animation: miniIconAppear 0.5s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.visitor-mini-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(194, 146, 0, 0.5);
+}
+
+@keyframes miniIconAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0) translateY(20px);
+  }
+  50% {
+    transform: scale(1.2) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Pulse animation for mini icon */
+.visitor-mini-icon-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C29200, #DAA520);
+  animation: miniIconPulse 2s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes miniIconPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Banner Image */
+.visitor-popup-banner {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.visitor-popup-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.visitor-popup-banner-fallback {
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(135deg, #2E5B2E 0%, #4A7C2D 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.visitor-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 10;
+  color: #6b7280;
+}
+
+.visitor-popup-close:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #1f2937;
+}
+
+
+/* Form */
+.visitor-popup-form {
+  padding: 24px;
+}
+
+.visitor-error {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.visitor-form-group {
+  margin-bottom: 16px;
+}
+
+.visitor-form-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.visitor-form-group label svg {
+  color: #2E5B2E;
+}
+
+.visitor-form-group input,
+.visitor-form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  background: white;
+}
+
+.visitor-form-group input:focus,
+.visitor-form-group select:focus {
+  outline: none;
+  border-color: #2E5B2E;
+  box-shadow: 0 0 0 3px rgba(46, 91, 46, 0.1);
+}
+
+.visitor-form-group select {
+  cursor: pointer;
+}
+
+/* Submit Button */
+.visitor-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #C29200, #DAA520);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+
+.visitor-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(194, 146, 0, 0.3);
+}
+
+.visitor-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.visitor-submit-btn .spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Skip Link */
+.visitor-skip {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  margin: 16px 0 0 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.visitor-skip:hover {
+  color: #6b7280;
+}
+
+/* Success State */
+.visitor-success {
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.visitor-success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2E5B2E, #4A7C2D);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: white;
+  animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.visitor-success h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: #1f2937;
+  margin: 0 0 12px 0;
+}
+
+.visitor-success p {
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .visitor-popup-overlay {
+    padding: 16px;
+  }
+
+  .visitor-popup {
+    border-radius: 16px;
+  }
+
+  .visitor-popup-form {
+    padding: 20px;
+  }
+
+  .visitor-success {
+    padding: 40px 20px;
+  }
+
+  /* Mini icon positioning for mobile */
+  .visitor-mini-icon {
+    bottom: 130px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
