@@ -1,0 +1,18 @@
+{
+  "default_branch": "main",
+  "branches": [
+    "amit-dev-1",
+    "main",
+    "origin"
+  ],
+  "parent": {
+    "amit-dev-1": "main",
+    "main": null,
+    "origin": "main"
+  },
+  "order": [
+    "main",
+    "amit-dev-1",
+    "origin"
+  ]
+}
