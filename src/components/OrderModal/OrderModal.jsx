@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Package, User, Mail, Phone, MapPin, FileText, CheckCircle, Loader } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { apiPost, whatsappLink } from '../../lib/api';
 import './OrderModal.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
-
 const OrderModal = ({ isOpen, onClose, product }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [step, setStep] = useState(1); // 1: form, 2: success
+  const [offline, setOffline] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
@@ -22,6 +22,11 @@ const OrderModal = ({ isOpen, onClose, product }) => {
     notes: ''
   });
 
+  // Start each product on its own first pack size (Dal/Besan/Daliya start at 500 g, Atta/Rice at 1 kg).
+  useEffect(() => {
+    if (product) setFormData(prev => ({ ...prev, packaging_size: product.packaging?.[0] || '1 Kg Pack' }));
+  }, [product]);
+
   if (!isOpen || !product) return null;
 
   const handleChange = (e) => {
@@ -34,32 +39,39 @@ const OrderModal = ({ isOpen, onClose, product }) => {
     e.preventDefault();
     setLoading(true);
     setError('');
+    setOffline(false);
 
     try {
-      const response = await fetch(`${API_URL}/orders`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          product_id: product.id,
-          product_name: product.name,
-          ...formData
-        }),
+      await apiPost('/orders', {
+        product_id: product.id,
+        product_name: product.name,
+        ...formData,
+        source_page: window.location.pathname,
+        website: e.target.elements.website?.value || '',
       });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.detail || 'Failed to place order');
-      }
-
       setStep(2);
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.');
+      if (err.status === 400) setError(err.message);
+      else {
+        // Server asleep/unreachable: offer WhatsApp with the order details filled in, so the order isn't lost.
+        setOffline(true);
+        setError(language === 'hi'
+          ? 'अभी ऑर्डर भेजा नहीं जा सका। नीचे WhatsApp बटन से यही ऑर्डर भेज दीजिए।'
+          : "We couldn't send your order just now. Please send the same order on WhatsApp below.");
+      }
     } finally {
       setLoading(false);
     }
   };
+
+  const whatsappOrder = whatsappLink([
+    'Hi Madhu Grains, I want to order:',
+    `${product.name} – ${formData.packaging_size} × ${formData.quantity}`,
+    formData.customer_name && `Name: ${formData.customer_name}`,
+    formData.customer_phone && `Phone: ${formData.customer_phone}`,
+    [formData.customer_address, formData.customer_city, formData.customer_pincode].filter(Boolean).join(', '),
+    formData.notes,
+  ].filter(Boolean).join('\n'));
 
   const handleClose = () => {
     setStep(1);
@@ -75,6 +87,7 @@ const OrderModal = ({ isOpen, onClose, product }) => {
       notes: ''
     });
     setError('');
+    setOffline(false);
     onClose();
   };
 
@@ -100,9 +113,15 @@ const OrderModal = ({ isOpen, onClose, product }) => {
             </div>
 
             <form onSubmit={handleSubmit} className="order-form">
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" />
               {error && (
                 <div className="order-error">
                   <span>{error}</span>
+                  {offline && (
+                    <a href={whatsappOrder} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp order-whatsapp-fallback">
+                      {language === 'hi' ? 'WhatsApp पर ऑर्डर भेजें' : 'Send order on WhatsApp'}
+                    </a>
+                  )}
                 </div>
               )}
 
@@ -152,14 +171,13 @@ const OrderModal = ({ isOpen, onClose, product }) => {
                 </div>
                 <div className="order-form-row">
                   <div className="order-form-group">
-                    <label><Mail size={14} /> {t('order.email')}</label>
+                    <label><Mail size={14} /> {t('order.email')} <span className="order-optional">({language === 'hi' ? 'वैकल्पिक' : 'optional'})</span></label>
                     <input
                       type="email"
                       name="customer_email"
                       value={formData.customer_email}
                       onChange={handleChange}
                       placeholder={t('order.emailPlaceholder')}
-                      required
                     />
                   </div>
                   <div className="order-form-group">

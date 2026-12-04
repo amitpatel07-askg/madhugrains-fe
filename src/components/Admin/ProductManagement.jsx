@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import './ProductManagement.css';
 
-const API_URL = 'http://localhost:8000/api/v1';
+import { API_URL } from '../../lib/api';
 
 const ProductManagement = () => {
   const [products, setProducts] = useState([]);

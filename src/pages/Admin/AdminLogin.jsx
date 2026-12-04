@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Lock, LogIn, AlertCircle, Wheat } from 'lucide-react';
+import { API_URL } from '../../lib/api';
 import './Admin.css';
 
 const AdminLogin = () => {
@@ -27,7 +28,7 @@ const AdminLogin = () => {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/admin/login', {
+      const response = await fetch(`${API_URL}/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
@@ -44,7 +45,7 @@ const AdminLogin = () => {
         setError(data.detail || 'Invalid email or password');
       }
     } catch (err) {
-      setError('Unable to connect to server. Please try again.');
+      setError('Unable to reach the server. If it was asleep it can take up to a minute to wake up: please try again.');
     } finally {
       setLoading(false);
     }

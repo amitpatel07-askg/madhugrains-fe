@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import './TTSSettings.css';
 
-const API_URL = 'http://localhost:8000/api/v1';
+import { API_URL } from '../../lib/api';
 
 const TTSSettings = () => {
   const [settings, setSettings] = useState(null);

@@ -8,7 +8,7 @@ import useTTS from './useTTS';
 import logoImage from '../../assets/images/chatbot-logo.png';
 import './ChatBot.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+import { API_URL, whatsappLink } from '../../lib/api';
 
 const ChatBot = () => {
   const { language } = useLanguage();
@@ -175,7 +175,8 @@ const ChatBot = () => {
         body: JSON.stringify({
           content: textToSend,
           session_id: sessionId,
-          source_page: window.location.pathname
+          source_page: window.location.pathname,
+          language
         })
       });
 
@@ -214,38 +215,45 @@ const ChatBot = () => {
 
   // Handle lead form submission
   const handleLeadSubmit = async (leadData) => {
-    try {
-      const response = await fetch(`${API_URL}/chat/lead`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          session_id: sessionId,
-          ...leadData
-        })
-      });
-
-      if (response.ok) {
-        setLeadCaptured(true);
-        setShowLeadForm(false);
-        setLeadFormRequired(false);
-        sessionStorage.setItem('chatLeadCaptured', 'true');
-
-        // Add confirmation message
-        const thankYouMessage = language === 'hi'
-          ? `धन्यवाद ${leadData.name} जी! हमारी टीम जल्द ही आपसे संपर्क करेगी।`
-          : `Thank you ${leadData.name}! Our team will contact you shortly.`;
-
-        setMessages(prev => [...prev, {
-          role: 'assistant',
-          content: thankYouMessage
-        }]);
-
-        // Focus input after form submission
-        setTimeout(() => inputRef.current?.focus(), 100);
+    const sent = async () => {
+      try {
+        const response = await fetch(`${API_URL}/chat/lead`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: sessionId, ...leadData })
+        });
+        if (response.ok) return true;
+        const data = await response.json().catch(() => ({}));
+        if (response.status === 400) return data.detail || 'Please check your details.';
+      } catch (error) {
+        console.error('Error capturing lead:', error);
       }
-    } catch (error) {
-      console.error('Error capturing lead:', error);
+      return false;
+    };
+
+    const result = await sent();
+    if (typeof result === 'string') {
+      // The server says something is wrong with the details (e.g. the phone number): show it and keep the form open.
+      setMessages(prev => [...prev, { role: 'assistant', content: result }]);
+      return;
     }
+
+    setLeadCaptured(true);
+    setShowLeadForm(false);
+    setLeadFormRequired(false);
+    sessionStorage.setItem('chatLeadCaptured', 'true');
+
+    const thankYouMessage = result
+      ? (language === 'hi'
+        ? `धन्यवाद ${leadData.name} जी! हमारी टीम जल्द ही आपसे संपर्क करेगी।`
+        : `Thank you ${leadData.name}! Our team will contact you shortly.`)
+      // Couldn't reach the server: don't block the chat, and give a WhatsApp link with the details filled in.
+      : (language === 'hi'
+        ? `धन्यवाद ${leadData.name} जी! अभी हमारा सर्वर जवाब नहीं दे रहा। कृपया WhatsApp पर एक मैसेज भेज दीजिए: ${whatsappLink(`Hi Madhu Grains, I'm ${leadData.name} (${leadData.phone}). ${leadData.interest || ''}`)}`
+        : `Thank you ${leadData.name}! Our server isn't responding right now. Please send us a quick WhatsApp message: ${whatsappLink(`Hi Madhu Grains, I'm ${leadData.name} (${leadData.phone}). ${leadData.interest || ''}`)}`);
+
+    setMessages(prev => [...prev, { role: 'assistant', content: thankYouMessage }]);
+    setTimeout(() => inputRef.current?.focus(), 100);
   };
 
   // Handle Enter key press

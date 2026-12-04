@@ -1,0 +1,282 @@
+/* ============================================
+   Home – quote / lead form
+   ============================================ */
+
+.hm-quote {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+  background:
+    linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 30%, #faf6ea 100%);
+}
+
+.hm-quote-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--color-white);
+  box-shadow: 0 50px 100px -50px rgba(30, 61, 30, 0.55), 0 0 0 1px rgba(46, 91, 46, 0.08);
+}
+
+/* Left: green info panel */
+.hm-quote-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  background:
+    radial-gradient(26rem 18rem at 100% 0%, rgba(218, 165, 32, 0.30), transparent 65%),
+    radial-gradient(22rem 18rem at 0% 100%, rgba(74, 124, 45, 0.6), transparent 70%),
+    var(--color-primary-green-dark);
+}
+
+.hm-quote-info .hm-title { font-size: clamp(1.75rem, 3.2vw, 2.4rem); }
+
+.hm-quote-points {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.75rem 0 2rem;
+}
+
+.hm-quote-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hm-quote-tick {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--color-golden-wheat);
+  color: var(--color-white);
+}
+
+.hm-quote-direct {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hm-quote-direct p {
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hm-quote-direct-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hm-quote-direct-btns .btn { border-radius: var(--radius-full); padding: 0.7rem 1.2rem; font-size: 0.95rem; }
+
+.hm-quote-call {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--color-white);
+}
+
+.hm-quote-call:hover {
+  background: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-primary-green-dark);
+}
+
+/* Right: form */
+.hm-quote-form-wrap {
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.hm-quote-form-title {
+  margin-bottom: 1.25rem;
+  font-size: 1.45rem;
+}
+
+.hm-quote-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.hm-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.hm-field label {
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+}
+
+.hm-field label span { color: #c0392b; }
+
+.hm-field input,
+.hm-field select,
+.hm-field textarea,
+.hm-phone {
+  width: 100%;
+  border: 1.5px solid #e4dccb;
+  border-radius: 12px;
+  background: #fffdf8;
+  font-size: 1rem;
+  color: var(--color-gray-800);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.hm-field input,
+.hm-field select,
+.hm-field textarea { padding: 0.75rem 0.9rem; }
+
+.hm-field textarea { resize: vertical; min-height: 92px; line-height: 1.5; }
+
+.hm-field select {
+  appearance: none;
+  padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232E5B2E' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+}
+
+.hm-field input:focus,
+.hm-field select:focus,
+.hm-field textarea:focus,
+.hm-phone:focus-within {
+  outline: none;
+  border-color: var(--color-primary-green);
+  background: var(--color-white);
+  box-shadow: 0 0 0 4px rgba(46, 91, 46, 0.12);
+}
+
+.hm-phone {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.hm-phone-cc {
+  display: grid;
+  place-items: center;
+  padding: 0 0.8rem;
+  border-right: 1.5px solid #e4dccb;
+  background: #f6f1e3;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-gray-600);
+}
+
+.hm-field .hm-phone input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hm-field.has-error input,
+.hm-field.has-error .hm-phone { border-color: #d9534f; }
+
+.hm-field-err {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: #c0392b;
+}
+
+.hm-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.hm-quote-fail {
+  display: flex;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #f1d38a;
+  border-radius: 14px;
+  background: #fff8e1;
+  color: #8a6100;
+}
+
+.hm-quote-fail svg { flex-shrink: 0; margin-top: 2px; }
+.hm-quote-fail p { margin: 0 0 0.65rem; font-size: 0.9rem; line-height: 1.5; color: #6d4d00; }
+.hm-quote-fail .btn { border-radius: var(--radius-full); }
+
+.hm-quote-submit {
+  width: 100%;
+  border-radius: var(--radius-full);
+  line-height: 1.3;
+}
+
+.hm-quote-submit:disabled {
+  cursor: progress;
+  opacity: 0.85;
+  transform: none;
+  box-shadow: none;
+}
+
+.hm-spin { animation: hm-spin 1s linear infinite; }
+
+@keyframes hm-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-spin { animation-duration: 3s; }
+}
+
+.hm-quote-privacy {
+  margin: 0.8rem 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--color-gray-500);
+}
+
+/* Thank-you state */
+.hm-quote-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 340px;
+  text-align: center;
+}
+
+.hm-quote-done-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: #e6efe3;
+  color: var(--color-primary-green);
+}
+
+.hm-quote-done h3 { margin-bottom: 0.5rem; font-size: 1.6rem; }
+.hm-quote-done p { max-width: 24rem; margin-bottom: 1.5rem; }
+
+@media (max-width: 1024px) {
+  .hm-quote-card { grid-template-columns: 1fr; }
+  .hm-quote-direct { margin-top: 0; }
+}
+
+@media (max-width: 640px) {
+  .hm-quote .container { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .hm-quote-card { border-radius: 22px; }
+  .hm-quote-row { grid-template-columns: 1fr; }
+  .hm-quote-points { margin: 1.25rem 0 1.5rem; }
+  .hm-quote-direct-btns .btn { flex: 1 1 0; }
+  .hm-quote-form-title { font-size: 1.3rem; }
+}

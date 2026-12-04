@@ -14,6 +14,7 @@ import AdminDashboard from './pages/Admin/AdminDashboard';
 import ChatBot from './components/ChatBot';
 import VisitorPopup from './components/VisitorPopup';
 import LanguagePopup from './components/LanguagePopup/LanguagePopup';
+import { wakeApi } from './lib/api';
 import './styles/App.css';
 
 // Scroll to top on route change
@@ -43,6 +44,9 @@ function PublicLayout({ children }) {
 
 function App() {
   const location = useLocation();
+
+  // The free backend sleeps when idle; wake it as soon as someone opens the site so forms send quickly.
+  useEffect(() => { wakeApi(); }, []);
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   return (

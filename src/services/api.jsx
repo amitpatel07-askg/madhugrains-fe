@@ -241,32 +241,6 @@ export const newsletterApi = {
   },
 };
 
-/**
- * Testimonials API
- */
-export const testimonialsApi = {
-  /**
-   * Get approved testimonials
-   * @param {number} limit - Number of testimonials to fetch
-   * @returns {Promise<array>} - List of testimonials
-   */
-  getApproved: async (limit = 10) => {
-    return apiRequest(`/testimonials?limit=${limit}&status=approved`);
-  },
-
-  /**
-   * Submit new testimonial
-   * @param {object} testimonialData - Testimonial data
-   * @returns {Promise<object>} - Submission confirmation
-   */
-  submit: async (testimonialData) => {
-    return apiRequest('/testimonials', {
-      method: 'POST',
-      body: JSON.stringify(testimonialData),
-    });
-  },
-};
-
 // Export all APIs as default
 export default {
   contact: contactApi,
@@ -274,7 +248,6 @@ export default {
   orders: ordersApi,
   serviceAreas: serviceAreasApi,
   newsletter: newsletterApi,
-  testimonials: testimonialsApi,
 };
 
 // Export ApiError for error handling

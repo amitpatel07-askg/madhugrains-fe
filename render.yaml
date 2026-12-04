@@ -1,0 +1,40 @@
+# Render Blueprint for the website backend (the website itself stays on GitHub Pages).
+# Render dashboard → New → Blueprint → pick this repository. Step-by-step guide: server/README.md
+services:
+  - type: web
+    name: madhugrains-api
+    runtime: node
+    plan: free
+    region: singapore          # closest Render region to India
+    rootDir: server            # only changes inside server/ redeploy the backend
+    buildCommand: npm ci --omit=dev
+    startCommand: node index.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ALLOWED_ORIGINS
+        value: https://madhugrains.com,https://www.madhugrains.com
+      # Admin dashboard login (madhugrains.com/admin)
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_TOKEN_SECRET
+        generateValue: true
+      # Where leads are sent: Telegram and/or email (fill at least one)
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: LEAD_EMAIL_TO
+        sync: false
+      # Optional
+      - key: DATABASE_URL        # free Neon Postgres, so the dashboard keeps leads permanently
+        sync: false
+      - key: LEAD_WEBHOOK_URL    # e.g. a Google Sheets Apps Script that adds each lead as a row
+        sync: false
+      - key: ANTHROPIC_API_KEY   # chatbot AI answers; without it the chatbot uses fixed answers
+        sync: false

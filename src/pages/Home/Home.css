@@ -1,7 +1,167 @@
 /* ============================================
-   Home Page Styles
+   Home page – shared pieces (all classes start with hm- so they can't clash
+   with other pages: every page's CSS ends up in one global bundle)
    ============================================ */
 
 .home-page {
   overflow-x: hidden;
+  background: var(--color-white);
+}
+
+.hm-section {
+  position: relative;
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+}
+
+/* Section heading */
+.hm-head {
+  max-width: 720px;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.hm-head--left {
+  margin-left: 0;
+  text-align: left;
+}
+
+.hm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-golden-wheat-dark);
+}
+
+.hm-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.hm-head:not(.hm-head--left) .hm-eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.hm-title {
+  margin-bottom: 1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-gray-800);
+}
+
+.hm-title em {
+  font-style: normal;
+  color: var(--color-primary-green);
+}
+
+.hm-lead {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--color-gray-600);
+}
+
+/* Light variants for dark sections */
+.hm-on-dark .hm-eyebrow { color: var(--color-golden-wheat-light); }
+.hm-on-dark .hm-title { color: var(--color-white); }
+.hm-on-dark .hm-lead { color: rgba(255, 255, 255, 0.82); }
+
+/* Buttons used on the home page (on top of the global .btn styles) */
+.hm-btn-wa {
+  background: #1fa855;
+  border-color: #1fa855;
+  color: var(--color-white);
+}
+
+.hm-btn-wa:hover {
+  background: #178a45;
+  border-color: #178a45;
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hm-btn-gold {
+  background: var(--color-golden-wheat);
+  border-color: var(--color-golden-wheat);
+  color: var(--color-white);
+}
+
+.hm-btn-gold:hover {
+  background: var(--color-golden-wheat-dark);
+  border-color: var(--color-golden-wheat-dark);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--color-primary-green);
+}
+
+.hm-link svg { transition: transform var(--transition-fast); }
+.hm-link:hover svg { transform: translateX(3px); }
+
+.hm-center {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* Scroll-in animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Devanagari: no uppercase, and letter-spacing breaks conjunct letters */
+html[lang='hi'] .hm-eyebrow {
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang='hi'] .hm-title {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+@media (max-width: 640px) {
+  .hm-head { text-align: left; margin-left: 0; }
+  .hm-head:not(.hm-head--left) .hm-eyebrow::after { display: none; }
 }

@@ -276,3 +276,49 @@
     margin-bottom: var(--spacing-8);
   }
 }
+
+/* ============================================
+   Forms: spam trap, fallbacks, chat links
+   ============================================ */
+
+/* Honeypot field: invisible to people, filled in by spam bots */
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-error-link {
+  color: inherit;
+  font-weight: var(--font-semibold);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.order-whatsapp-fallback {
+  display: flex !important;
+  justify-content: center;
+  margin-top: var(--spacing-3);
+  text-decoration: none;
+  color: var(--color-white) !important;
+  background-color: #25D366;
+  border-radius: var(--radius-full);
+  padding: var(--spacing-3) var(--spacing-6);
+  font-weight: var(--font-semibold);
+}
+
+.chat-message-link {
+  color: var(--color-primary-green);
+  font-weight: var(--font-semibold);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.order-optional {
+  font-weight: 400;
+  color: var(--color-gray-500);
+  font-size: 0.8em;
+}

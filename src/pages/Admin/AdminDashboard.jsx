@@ -33,7 +33,12 @@ import ProductManagement from '../../components/Admin/ProductManagement';
 import InvoiceManagement from '../../components/Admin/InvoiceManagement';
 import './Admin.css';
 
-const API_URL = 'http://localhost:8000/api/v1';
+import { API_URL } from '../../lib/api';
+
+// Voice, chatbot-AI, product and invoice tools need endpoints the current backend (server/) doesn't have yet,
+// so they are hidden. The code is kept for later.
+const SHOW_EXTRA_TOOLS = false;
+const EXPORTS = { contacts: 'contacts', orders: 'orders', visitors: 'visitors', chats: 'chats' };
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -87,6 +92,8 @@ const AdminDashboard = () => {
 
   const [loading, setLoading] = useState(true);
   const [adminInfo, setAdminInfo] = useState(null);
+  const [serverStatus, setServerStatus] = useState(null);
+  const [testResult, setTestResult] = useState('');
 
   useEffect(() => {
     const token = localStorage.getItem('adminToken');
@@ -108,6 +115,8 @@ const AdminDashboard = () => {
     setLoading(true);
     try {
       await Promise.all([
+        fetch(`${API_URL}/admin/status`, { headers: { Authorization: `Bearer ${token}` } })
+          .then((r) => (r.ok ? r.json() : null)).then(setServerStatus).catch(() => {}),
         fetchContactsData(token),
         fetchOrdersData(token),
         fetchVisitorsData(token),
@@ -203,6 +212,32 @@ const AdminDashboard = () => {
     } catch (error) {
       console.error('Error fetching chats:', error);
     }
+  };
+
+  const handleTestNotify = async () => {
+    setTestResult('Sending…');
+    try {
+      const res = await fetch(`${API_URL}/admin/test-notify`, { method: 'POST', headers: { Authorization: `Bearer ${localStorage.getItem('adminToken')}` } });
+      const data = await res.json();
+      setTestResult(res.ok && data.success
+        ? `Sent: ${Object.entries(data.report).map(([k, v]) => `${k} ${v}`).join(', ')}. Check your phone/inbox.`
+        : (data.detail || `Failed: ${JSON.stringify(data.report || {})}`));
+    } catch {
+      setTestResult('Could not reach the server.');
+    }
+  };
+
+  const handleExport = async () => {
+    const kind = EXPORTS[activeTab];
+    if (!kind) return;
+    const res = await fetch(`${API_URL}/admin/export/${kind}.csv`, { headers: { Authorization: `Bearer ${localStorage.getItem('adminToken')}` } });
+    if (!res.ok) return;
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `madhugrains-${kind}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const handleLogout = () => {
@@ -447,6 +482,8 @@ const AdminDashboard = () => {
               <span className="nav-badge">{chatStats.unread_sessions}</span>
             )}
           </button>
+          {SHOW_EXTRA_TOOLS && (
+          <>
           <button
             className={`admin-nav-item ${activeTab === 'tts' ? 'active' : ''}`}
             onClick={() => { setActiveTab('tts'); setSidebarOpen(false); }}
@@ -478,6 +515,8 @@ const AdminDashboard = () => {
             <Receipt size={20} />
             <span>Invoices</span>
           </button>
+          </>
+          )}
         </nav>
 
         <div className="admin-sidebar-footer">
@@ -513,14 +552,47 @@ const AdminDashboard = () => {
             {activeTab === 'products' && 'Products & Pricing'}
             {activeTab === 'invoices' && 'Invoice Management'}
           </h1>
-          <button
-            onClick={() => fetchAllData(localStorage.getItem('adminToken'))}
-            className="admin-refresh-btn"
-          >
-            <RefreshCw size={18} />
-            <span className="refresh-text">Refresh</span>
-          </button>
+          <div className="admin-header-actions">
+            {EXPORTS[activeTab] && (
+              <button onClick={handleExport} className="admin-refresh-btn" title="Download as a spreadsheet (CSV)">
+                <FileText size={18} />
+                <span className="refresh-text">Download CSV</span>
+              </button>
+            )}
+            <button
+              onClick={() => fetchAllData(localStorage.getItem('adminToken'))}
+              className="admin-refresh-btn"
+            >
+              <RefreshCw size={18} />
+              <span className="refresh-text">Refresh</span>
+            </button>
+          </div>
         </header>
+
+        {/* What the server is set up to do */}
+        {serverStatus && (
+          <div className="admin-server-status">
+            {serverStatus.notifications.length ? (
+              <div className="status-line ok">
+                <CheckCircle size={16} />
+                <span>New leads are sent to: <strong>{serverStatus.notifications.join(', ')}</strong></span>
+                <button onClick={handleTestNotify} className="status-btn">Send test message</button>
+                {testResult && <span className="status-note">{testResult}</span>}
+              </div>
+            ) : (
+              <div className="status-line warn">
+                <AlertCircle size={16} />
+                <span>Leads are <strong>not</strong> being sent to you yet. Add Telegram or email settings on Render (see server/README.md).</span>
+              </div>
+            )}
+            {serverStatus.storage !== 'database' && (
+              <div className="status-line warn">
+                <AlertCircle size={16} />
+                <span>This list is temporary: the free server forgets it when it restarts. Add <code>DATABASE_URL</code> on Render to keep leads here permanently. (Telegram/email copies are not affected.)</span>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Stats Cards */}
         <div className="admin-stats">

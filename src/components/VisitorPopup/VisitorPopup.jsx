@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, User, Phone, Mail, CheckCircle, Loader, FileText } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import popupImage from '../../assets/images/popupimage.png';
+import popupImage from '../../assets/images/popupimage.jpg';
+import { apiPost, whatsappLink } from '../../lib/api';
 import './VisitorPopup.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
 
 // Configuration for popup trigger
 const SCROLL_THRESHOLD = 40; // Show after scrolling 40% of page
@@ -20,6 +19,7 @@ const VisitorPopup = () => {
   const [step, setStep] = useState(1); // 1: form, 2: success
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [offline, setOffline] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -149,20 +149,11 @@ const VisitorPopup = () => {
     setError('');
 
     try {
-      const response = await fetch(`${API_URL}/visitors`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...formData,
-          source_page: window.location.pathname
-        }),
+      await apiPost('/visitors', {
+        ...formData,
+        source_page: window.location.pathname,
+        website: e.target.elements.website?.value || '',
       });
-
-      if (!response.ok) {
-        throw new Error('Failed to submit');
-      }
 
       setStep(2);
       setFormSubmitted(true);
@@ -181,7 +172,8 @@ const VisitorPopup = () => {
         }, 300);
       }, 3000);
     } catch (err) {
-      setError(t('visitor.errorMessage'));
+      setError(err.status === 400 ? err.message : t('visitor.errorMessage'));
+      setOffline(err.status !== 400);
     } finally {
       setLoading(false);
     }
@@ -223,7 +215,25 @@ const VisitorPopup = () => {
                 </div>
 
                 <form onSubmit={handleSubmit} className="visitor-popup-form">
-                  {error && <div className="visitor-error">{error}</div>}
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" />
+                  {error && (
+                    <div className="visitor-error">
+                      {error}
+                      {offline && (
+                        <>
+                          {' '}
+                          <a
+                            href={whatsappLink(`Hi Madhu Grains, I'm ${formData.name || ''} (${formData.phone || ''}). ${formData.interest || 'I am interested in your products.'}`)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="form-error-link"
+                          >
+                            WhatsApp
+                          </a>
+                        </>
+                      )}
+                    </div>
+                  )}
 
                   <div className="visitor-form-group">
                     <label>

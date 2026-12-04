@@ -355,7 +355,7 @@
   font-size: 1rem;
 }
 
-.section-header {
+.inv-section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -599,14 +599,14 @@
 }
 
 /* Customers Section */
-.inv-customers-section .section-header {
+.inv-customers-section .inv-section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
 }
 
-.inv-customers-section .section-header h3 {
+.inv-customers-section .inv-section-header h3 {
   margin: 0;
 }
 

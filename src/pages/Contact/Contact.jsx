@@ -16,6 +16,7 @@ import {
   Package,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { apiPost, whatsappLink } from '../../lib/api';
 import './Contact.css';
 
 const Contact = () => {
@@ -48,38 +49,42 @@ const Contact = () => {
     setFormStatus({ submitted: false, error: false, loading: true });
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email || 'no-email@example.com',
-          phone: formData.phone,
-          subject: formData.inquiryType,
-          message: formData.message,
-        }),
+      await apiPost('/contact', {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.company,
+        subject: formData.inquiryType,
+        message: formData.message,
+        source: 'contact',
+        source_page: window.location.pathname,
+        website: e.target.elements.website?.value || '',
       });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setFormStatus({ submitted: true, error: false, loading: false });
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          company: '',
-          inquiryType: 'general',
-          message: '',
-        });
-      } else {
-        setFormStatus({ submitted: false, error: true, loading: false });
-      }
+      setFormStatus({ submitted: true, error: false, loading: false });
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        inquiryType: 'general',
+        message: '',
+      });
     } catch (error) {
-      console.error('Contact form error:', error);
-      setFormStatus({ submitted: false, error: true, loading: false });
+      // 400 = something in the form needs fixing (the server says what); otherwise offer WhatsApp so the message isn't lost.
+      setFormStatus({ submitted: false, error: error.status === 400 ? error.message : true, loading: false });
     }
   };
+
+  const whatsappFallback = whatsappLink(
+    [
+      'Hi Madhu Grains,',
+      formData.name && `Name: ${formData.name}`,
+      formData.phone && `Phone: ${formData.phone}`,
+      formData.company && `Company: ${formData.company}`,
+      `Enquiry: ${formData.inquiryType}`,
+      formData.message,
+    ].filter(Boolean).join('\n')
+  );
 
   const contactInfo = [
     {
@@ -191,11 +196,21 @@ const Contact = () => {
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="contact-form">
+                      {/* Hidden from people; spam bots fill it in and get ignored. */}
+                      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" />
                       {formStatus.error && (
                         <div className="form-error">
                           <AlertCircle size={20} />
                           <span>
-                            {t('contactPage.errorMessage')}
+                            {typeof formStatus.error === 'string' ? formStatus.error : t('contactPage.errorMessage')}
+                            {formStatus.error === true && (
+                              <>
+                                {' '}
+                                <a href={whatsappFallback} target="_blank" rel="noopener noreferrer" className="form-error-link">
+                                  {t('contactPage.chatOnWhatsapp')}
+                                </a>
+                              </>
+                            )}
                           </span>
                         </div>
                       )}

@@ -31,6 +31,7 @@ const Footer = () => {
     { label: t('footer.premiumAtta'), path: '/products#atta' },
     { label: t('footer.gramDal'), path: '/products#gram-dal' },
     { label: t('footer.freshBesan'), path: '/products#besan' },
+    { label: t('products.daliya'), path: '/products#daliya' },
   ];
 
   return (
@@ -178,7 +179,7 @@ const Footer = () => {
               {t('footer.bottomTagline')}
             </p>
             <p className="footer-copyright">
-              &copy; {currentYear} {t('footer.copyright')}
+              &copy; {currentYear} {t('footer.copyright').replace(/^©\s*\d{4}\s*/, '')}
             </p>
           </div>
         </div>

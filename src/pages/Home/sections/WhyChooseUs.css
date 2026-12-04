@@ -1,135 +1,117 @@
 /* ============================================
-   Why Choose Us Section Styles
+   Home – why choose us (dark green)
    ============================================ */
 
-.why-choose-us {
-  background: linear-gradient(135deg, var(--color-primary-green-dark) 0%, var(--color-primary-green) 100%);
-  position: relative;
+.hm-why {
   overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(50rem 30rem at 0% 0%, rgba(74, 124, 45, 0.55), transparent 60%),
+    radial-gradient(40rem 26rem at 100% 100%, rgba(194, 146, 0, 0.22), transparent 60%),
+    var(--color-primary-green-dark);
 }
 
-.why-choose-us::before {
-  content: '';
+.hm-why-pattern {
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  pointer-events: none;
+  z-index: -1;
+  opacity: 0.6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 12c2.5 5 2.5 10 0 15-2.5-5-2.5-10 0-15zm0 17c2.5 5 2.5 10 0 15-2.5-5-2.5-10 0-15z' fill='%23ffffff' fill-opacity='0.035'/%3E%3C/svg%3E");
 }
 
-/* Reasons Grid */
-.reasons-grid {
+.hm-why-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-6);
-  margin-bottom: var(--spacing-12);
-}
-
-/* Reason Card */
-.reason-card {
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: var(--radius-xl);
-  padding: var(--spacing-6);
-  text-align: center;
-  transition: all var(--transition-normal);
-}
-
-.reason-card:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-.reason-icon {
-  display: flex;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
   align-items: center;
-  justify-content: center;
-  width: 70px;
-  height: 70px;
-  background-color: var(--color-golden-wheat);
-  color: var(--color-white);
-  border-radius: var(--radius-full);
-  margin: 0 auto var(--spacing-4);
-  transition: transform var(--transition-normal);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
 }
 
-.reason-card:hover .reason-icon {
-  transform: scale(1.1) rotate(5deg);
-}
+.hm-why-intro .hm-head { margin-bottom: 2rem; }
 
-.reason-title {
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  font-weight: var(--font-semibold);
-  color: var(--color-white);
-  margin-bottom: var(--spacing-3);
-}
-
-.reason-description {
-  font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.8);
-  line-height: var(--leading-relaxed);
+.hm-why-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
   margin: 0;
 }
 
-/* Stats Section */
-.why-stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-6);
-  padding: var(--spacing-8);
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: var(--radius-xl);
+.hm-why-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.why-stat {
-  text-align: center;
-}
-
-.why-stat-number {
-  display: block;
+.hm-why-stat dd {
+  margin: 0 0 0.3rem;
   font-family: var(--font-heading);
-  font-size: var(--text-3xl);
-  font-weight: var(--font-bold);
-  color: var(--color-golden-wheat);
-  line-height: 1;
-  margin-bottom: var(--spacing-2);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-golden-wheat-light);
 }
 
-.why-stat-label {
-  font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: var(--font-medium);
+.hm-why-stat dt {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-/* ============================================
-   Responsive Styles
-   ============================================ */
-
-@media (min-width: 640px) {
-  .reasons-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .why-stats {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.hm-why-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-@media (min-width: 1024px) {
-  .reasons-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-8);
-  }
+.hm-why-card {
+  padding: 1.35rem 1.35rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
 
-  .reason-card {
-    padding: var(--spacing-8);
-  }
+.hm-why-card:hover {
+  border-color: rgba(218, 165, 32, 0.45);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+}
 
-  .why-stat-number {
-    font-size: var(--text-4xl);
-  }
+.hm-why-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.9rem;
+  border-radius: 13px;
+  background: var(--color-golden-wheat);
+  color: var(--color-white);
+  box-shadow: 0 10px 22px -10px rgba(218, 165, 32, 0.9);
+}
+
+.hm-why-card h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+  color: var(--color-white);
+}
+
+.hm-why-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+@media (max-width: 1024px) {
+  .hm-why-grid { grid-template-columns: 1fr; }
+  .hm-why-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .hm-why-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-why-cards { grid-template-columns: 1fr; gap: 0.75rem; }
+  .hm-why-card { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; padding: 1rem; }
+  .hm-why-icon { grid-row: span 2; margin: 0; width: 40px; height: 40px; }
+  .hm-why-card h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
 }

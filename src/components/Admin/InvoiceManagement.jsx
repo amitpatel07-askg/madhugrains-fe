@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import './InvoiceManagement.css';
 
-const API_URL = 'http://localhost:8000/api/v1';
+import { API_URL } from '../../lib/api';
 
 const InvoiceManagement = () => {
   // State management
@@ -703,7 +703,7 @@ const InvoiceManagement = () => {
 
             {/* Items */}
             <div className="inv-form-section">
-              <div className="section-header">
+              <div className="inv-section-header">
                 <h4><Package size={18} /> Items</h4>
                 <button className="add-item-btn" onClick={addInvoiceItem}>
                   <Plus size={16} /> Add Item
@@ -898,7 +898,7 @@ const InvoiceManagement = () => {
         {/* Customers List */}
         {activeTab === 'customers' && (
           <div className="inv-customers-section">
-            <div className="section-header">
+            <div className="inv-section-header">
               <h3>Customers</h3>
               <button className="inv-add-btn" onClick={() => setShowAddCustomer(true)}>
                 <Plus size={18} /> Add Customer

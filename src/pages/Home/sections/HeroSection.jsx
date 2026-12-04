@@ -1,144 +1,110 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Wheat, Leaf, Award } from 'lucide-react';
+import { ArrowRight, ArrowDown, MapPin, Wheat, Sprout } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
+import { whatsappLink } from '../../../lib/api';
+import WaIcon from '../WaIcon';
+import heroImg from '../img/hero-grains.jpg';
+import attaImg from '../img/atta.jpg';
 import './HeroSection.css';
 
 const HeroSection = () => {
   const { t } = useLanguage();
 
+  const goToQuote = (e) => {
+    const el = document.getElementById('quote');
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const facts = [
+    { value: '100%', label: t('home.factFresh') },
+    { value: '0', label: t('home.factChemicals') },
+    { value: '5', label: t('home.factProducts') },
+  ];
+
   return (
-    <section className="hero-section">
-      {/* Background Pattern */}
-      <div className="hero-background">
-        <div className="hero-pattern"></div>
-        <div className="hero-gradient"></div>
-      </div>
+    <section className="hm-hero">
+      <div className="hm-hero-bg" aria-hidden="true" />
 
-      <div className="container">
-        <div className="hero-content">
-          {/* Left Content */}
-          <div className="hero-text">
-            <div className="hero-badge">
-              <Leaf size={16} />
-              <span>{t('hero.badge')}</span>
-            </div>
+      <div className="container hm-hero-grid">
+        <div className="hm-hero-copy">
+          <span className="hm-hero-chip">
+            <MapPin size={15} />
+            {t('home.heroOrigin')}
+          </span>
 
-            <h1 className="hero-title">
-              {t('hero.title1')} <span className="text-highlight">{t('hero.titleHighlight')}</span>{' '}
-              {t('hero.title2')}
-            </h1>
+          <h1 className="hm-hero-title">
+            {t('hero.title1')} <span className="hm-hero-hl">{t('hero.titleHighlight')}</span>{' '}
+            {t('hero.title2')}
+          </h1>
 
-            <p className="hero-subtitle">
-              {t('hero.subtitle')}
-            </p>
+          <p className="hm-hero-sub">{t('hero.subtitle')}</p>
 
-            <div className="hero-features">
-              <div className="hero-feature">
-                <div className="feature-icon">
-                  <Wheat size={20} />
-                </div>
-                <span>{t('hero.featurePremium')}</span>
-              </div>
-              <div className="hero-feature">
-                <div className="feature-icon">
-                  <Leaf size={20} />
-                </div>
-                <span>{t('hero.featureNoChemicals')}</span>
-              </div>
-              <div className="hero-feature">
-                <div className="feature-icon">
-                  <Award size={20} />
-                </div>
-                <span>{t('hero.featureTrusted')}</span>
-              </div>
-            </div>
-
-            <div className="hero-actions">
-              <Link to="/products" className="btn btn-primary btn-lg">
-                {t('hero.exploreProducts')}
-                <ArrowRight size={20} />
-              </Link>
-              <Link to="/philosophy" className="btn btn-outline btn-lg">
-                {t('hero.farmStory')}
-              </Link>
-            </div>
-
-            <div className="hero-trust">
-              <p className="trust-text">{t('hero.trustText')}</p>
-              <div className="trust-stats">
-                <div className="stat">
-                  <span className="stat-number">5+</span>
-                  <span className="stat-label">{t('hero.statCities')}</span>
-                </div>
-                <div className="stat-divider"></div>
-                <div className="stat">
-                  <span className="stat-number">1000+</span>
-                  <span className="stat-label">{t('hero.statFamilies')}</span>
-                </div>
-                <div className="stat-divider"></div>
-                <div className="stat">
-                  <span className="stat-number">100%</span>
-                  <span className="stat-label">{t('hero.statPure')}</span>
-                </div>
-              </div>
-            </div>
+          <div className="hm-hero-ctas">
+            <Link to="/products" className="btn btn-primary btn-lg">
+              {t('hero.exploreProducts')}
+              <ArrowRight size={20} />
+            </Link>
+            <a
+              href={whatsappLink(t('home.waOrderText'))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-lg hm-btn-wa"
+            >
+              <WaIcon size={20} />
+              {t('home.heroWhatsapp')}
+            </a>
           </div>
 
-          {/* Right Visual */}
-          <div className="hero-visual">
-            <div className="hero-image-wrapper">
-              {/* Main Image Placeholder */}
-              <div className="hero-main-image">
-                <img
-                  src="/images/hero-grains.jpg"
-                  alt="Fresh wheat grains from Madhu Grains farm"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="image-placeholder" style={{ display: 'none' }}>
-                  <Wheat size={80} />
-                  <span>{t('hero.imagePlaceholder')}</span>
-                </div>
-              </div>
+          <a href="#quote" className="hm-hero-quote" onClick={goToQuote}>
+            {t('home.heroQuote')}
+            <ArrowDown size={16} />
+          </a>
 
-              {/* Floating Cards */}
-              <div className="floating-card floating-card-1">
-                <div className="floating-icon">
-                  <Wheat size={24} />
-                </div>
-                <div className="floating-text">
-                  <span className="floating-title">{t('hero.floatingSharbati')}</span>
-                  <span className="floating-desc">{t('hero.floatingStoneGround')}</span>
-                </div>
-              </div>
+          <ul className="hm-hero-facts">
+            {facts.map((f) => (
+              <li key={f.label}>
+                <strong>{f.value}</strong>
+                <span>{f.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-              <div className="floating-card floating-card-2">
-                <div className="floating-icon">
-                  <Award size={24} />
-                </div>
-                <div className="floating-text">
-                  <span className="floating-title">{t('hero.floatingQuality')}</span>
-                  <span className="floating-desc">{t('hero.floatingFarmToHome')}</span>
-                </div>
-              </div>
+        <div className="hm-hero-visual">
+          <div className="hm-hero-arch-outline" aria-hidden="true" />
+          <div className="hm-hero-arch">
+            <img
+              src={heroImg}
+              alt="Wheat, rice, atta and chana dal from Madhu Grains"
+              width="960"
+              height="960"
+              fetchpriority="high"
+            />
+          </div>
 
-              {/* Decorative Elements */}
-              <div className="hero-decoration hero-decoration-1"></div>
-              <div className="hero-decoration hero-decoration-2"></div>
-            </div>
+          <div className="hm-hero-thumb">
+            <img src={attaImg} alt="Madhu Grains chakki atta with fresh rotis" width="720" height="562" loading="lazy" />
+          </div>
+
+          <div className="hm-hero-float hm-hero-float--a">
+            <span className="hm-hero-float-icon"><Wheat size={22} /></span>
+            <span>
+              <strong>{t('hero.floatingSharbati')}</strong>
+              <small>{t('hero.floatingStoneGround')}</small>
+            </span>
+          </div>
+
+          <div className="hm-hero-float hm-hero-float--b">
+            <span className="hm-hero-float-icon hm-hero-float-icon--green"><Sprout size={22} /></span>
+            <span>
+              <strong>{t('home.floatOriginTitle')}</strong>
+              <small>{t('home.floatOriginDesc')}</small>
+            </span>
           </div>
         </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="scroll-indicator">
-        <div className="scroll-mouse">
-          <div className="scroll-wheel"></div>
-        </div>
-        <span>{t('hero.scrollToExplore')}</span>
       </div>
     </section>
   );
