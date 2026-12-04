@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
@@ -7,6 +7,18 @@ import './VideoSection.css';
 
 const VideoSection = () => {
   const { t } = useLanguage();
+  // The 2 MB video is fetched only when the visitor scrolls near it, not as the page opens.
+  const frameRef = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el || !('IntersectionObserver' in window)) { setNear(true); return undefined; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); }
+    }, { rootMargin: '400px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const features = [1, 2, 3].map((n) => ({
     title: t(`videoSection.feature${n}Title`),
@@ -41,9 +53,9 @@ const VideoSection = () => {
           </Link>
         </div>
 
-        <div className="hm-video-frame reveal" style={{ '--d': '0.1s' }}>
+        <div ref={frameRef} className="hm-video-frame reveal" style={{ '--d': '0.1s' }}>
           <video
-            src="/videos/product-intro.mp4"
+            src={near ? '/videos/product-intro.mp4' : undefined}
             poster={poster}
             controls
             autoPlay

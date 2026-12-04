@@ -15,7 +15,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import './Footer.css';
 
 const Footer = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
@@ -24,14 +24,17 @@ const Footer = () => {
     { path: '/products', label: t('footer.ourProducts') },
     { path: '/philosophy', label: t('footer.ourPhilosophy') },
     { path: '/contact', label: t('footer.contactUs') },
+    { path: '/wholesale', label: language === 'hi' ? 'थोक / होलसेल' : 'Wholesale & Bulk' },
+    { path: '/faq', label: language === 'hi' ? 'सवाल-जवाब' : 'FAQ' },
+    { path: '/privacy-policy', label: language === 'hi' ? 'प्राइवेसी पॉलिसी' : 'Privacy Policy' },
   ];
 
   const products = [
-    { label: t('footer.premiumRice'), path: '/products#rice' },
-    { label: t('footer.premiumAtta'), path: '/products#atta' },
-    { label: t('footer.gramDal'), path: '/products#gram-dal' },
-    { label: t('footer.freshBesan'), path: '/products#besan' },
-    { label: t('products.daliya'), path: '/products#daliya' },
+    { label: t('footer.premiumRice'), path: '/long-grain-rice' },
+    { label: t('footer.premiumAtta'), path: '/chakki-atta' },
+    { label: t('footer.gramDal'), path: '/chana-dal' },
+    { label: t('footer.freshBesan'), path: '/besan' },
+    { label: t('products.daliya'), path: '/daliya' },
   ];
 
   return (

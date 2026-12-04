@@ -316,8 +316,8 @@ const ChatBot = () => {
   useEffect(() => {
     if (isOpen && messages.length === 0 && !sessionId) {
       const welcomeMessage = language === 'hi'
-        ? 'नमस्ते! मधु ग्रेन्स में स्वागत है।\n\nहम प्रीमियम आटा, चावल, दाल, बेसन और दलिया प्रदान करते हैं।\n\nमैं आज आपकी कैसे सहायता कर सकता हूँ?'
-        : 'Namaste! Welcome to Madhu Grains.\n\nWe offer premium Atta, Rice, Dal, Besan, and Daliya.\n\nHow can I help you today?';
+        ? 'नमस्ते! मधु ग्रेन्स में स्वागत है।\n\nहमारे अपने खेत से चक्की आटा, चावल, चना दाल, बेसन और दलिया मिलता है।\n\nमैं आज आपकी कैसे सहायता कर सकता हूँ?'
+        : 'Namaste! Welcome to Madhu Grains.\n\nFrom our family farm we offer Chakki Atta, Rice, Chana Dal, Besan and Daliya.\n\nHow can I help you today?';
 
       setMessages([{
         role: 'assistant',

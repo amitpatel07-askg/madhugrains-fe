@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/SEO';
+import { PRODUCT_PAGES, productById } from '../../seo/productPages';
+import { SITE_URL, breadcrumbSchema } from '../../seo/site';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Wheat,
@@ -25,7 +27,7 @@ const Products = () => {
   const location = useLocation();
   const [showJourney, setShowJourney] = useState(null); // null or product type
   const [orderProduct, setOrderProduct] = useState(null); // product to order
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   // Scroll to product section if hash is present
   useEffect(() => {
@@ -39,6 +41,13 @@ const Products = () => {
     }
   }, [location]);
 
+  const hi = language === 'hi';
+  const L = (en, hiText) => (hi ? hiText : en);
+  const slugOf = (id) => productById(id)?.slug;
+  const imageOf = (id) => productById(id)?.image;
+
+  // Features and uses describe the product and how it is made. No health, nutrition, "fresh", "pure", "natural" or
+  // "chemical-free" claims (FSSAI Advertising & Claims Regulations 2018).
   const products = [
     {
       id: 'rice',
@@ -46,22 +55,15 @@ const Products = () => {
       name: t('products.rice'),
       subtitle: t('products.riceSubtitle'),
       description: t('products.riceDesc'),
-      image: '/images/products/rice.png',
+      image: imageOf('rice'),
       features: [
-        'Long grain variety',
-        'Naturally aged',
-        'Non-polished for nutrition',
-        'Authentic aroma',
-        'Fluffy when cooked',
-        'No artificial processing',
+        L('Long grain rice', 'लंबे दाने का चावल'),
+        L('From our family farm in Bainganiya', 'बैंगनिया के हमारे परिवार के खेत से'),
+        L('Cleaned and sorted', 'साफ़ और छंटा हुआ'),
+        L('25 kg bags for hotels and mess', 'होटल और मेस के लिए 25 किलो की बोरी'),
       ],
       packaging: ['1 Kg Pack', '5 Kg Pack', '10 Kg Pack', '25 Kg Bulk'],
-      nutritionHighlights: [
-        { label: 'Carbs', value: '78g/100g' },
-        { label: 'Protein', value: '7g/100g' },
-        { label: 'Fiber', value: '0.4g/100g' },
-      ],
-      useCases: ['Biryani', 'Pulao', 'Plain Rice', 'Khichdi'],
+      useCases: [L('Plain Rice', 'सादा चावल'), L('Jeera Rice', 'जीरा राइस'), L('Pulao', 'पुलाव'), L('Khichdi', 'खिचड़ी')],
       color: 'cream',
       journeyType: 'rice',
     },
@@ -71,22 +73,15 @@ const Products = () => {
       name: t('products.atta'),
       subtitle: t('products.attaSubtitle'),
       description: t('products.attaDesc'),
-      image: '/images/products/atta.jpg',
+      image: imageOf('atta'),
       features: [
-        'Stone-ground for authentic taste',
-        'Rich in dietary fiber',
-        'High protein content',
-        'No chemical bleaching',
-        'Fresh milling process',
-        'Traditional chakki ground',
+        L('Ground on a stone chakki', 'पत्थर की चक्की पर पिसा'),
+        L('Whole wheat, bran included', 'पूरा गेहूं, चोकर समेत'),
+        L('Wheat from our family farm', 'हमारे परिवार के खेत का गेहूं'),
+        L('Ground in small batches', 'छोटे-छोटे बैच में पिसाई'),
       ],
       packaging: ['1 Kg Pack', '5 Kg Pack', '10 Kg Pack', '25 Kg Bulk'],
-      nutritionHighlights: [
-        { label: 'Protein', value: '12g/100g' },
-        { label: 'Fiber', value: '2.5g/100g' },
-        { label: 'Iron', value: '4.5mg/100g' },
-      ],
-      useCases: ['Rotis & Chapatis', 'Parathas', 'Puris', 'Breads'],
+      useCases: [L('Rotis & Chapatis', 'रोटी और चपाती'), L('Parathas', 'पराठे'), L('Puris', 'पूरी'), L('Halwa', 'हलवा')],
       color: 'golden',
       journeyType: 'wheat',
     },
@@ -96,22 +91,15 @@ const Products = () => {
       name: t('products.gramDal'),
       subtitle: t('products.gramDalSubtitle'),
       description: t('products.gramDalDesc'),
-      image: '/images/products/gram-dal.png',
+      image: imageOf('gram-dal'),
       features: [
-        'Double-cleaned & sorted',
-        'High protein content',
-        'Stone-free guarantee',
-        'Quick cooking variety',
-        'Farm-fresh quality',
-        'No artificial polish',
+        L('Chana from farms around Bainganiya', 'बैंगनिया के आसपास के खेतों का चना'),
+        L('Cleaned and sorted', 'साफ़ और छंटी हुई'),
+        L('500 g to 25 kg packs', '500 ग्राम से 25 किलो तक के पैक'),
+        L('Bulk supply for dhabas and caterers', 'ढाबे और कैटरर के लिए थोक सप्लाई'),
       ],
       packaging: ['500g Pack', '1 Kg Pack', '5 Kg Pack', '25 Kg Bulk'],
-      nutritionHighlights: [
-        { label: 'Protein', value: '22g/100g' },
-        { label: 'Fiber', value: '18g/100g' },
-        { label: 'Iron', value: '5.3mg/100g' },
-      ],
-      useCases: ['Chana Dal Fry', 'Dal Tadka', 'Puran Poli', 'Soups'],
+      useCases: [L('Chana Dal Fry', 'चना दाल फ्राई'), L('Dal Tadka', 'दाल तड़का'), L('Puran Poli', 'पूरन पोली'), L('Namkeen', 'नमकीन')],
       color: 'yellow',
       journeyType: 'wheat',
     },
@@ -121,22 +109,15 @@ const Products = () => {
       name: t('products.besan'),
       subtitle: t('products.besanSubtitle'),
       description: t('products.besanDesc'),
-      image: '/images/products/besan.png',
+      image: imageOf('besan'),
       features: [
-        'Freshly ground',
-        'Fine smooth texture',
-        'Rich nutty flavor',
-        'Pure gram content',
-        'No additives',
-        'Ideal for all recipes',
+        L('Ground from chana dal', 'चना दाल से पिसा'),
+        L('Fine, smooth texture', 'बारीक और मुलायम'),
+        L('500 g to 25 kg packs', '500 ग्राम से 25 किलो तक के पैक'),
+        L('Bulk supply for sweet and namkeen shops', 'मिठाई और नमकीन की दुकानों के लिए थोक सप्लाई'),
       ],
       packaging: ['500g Pack', '1 Kg Pack', '5 Kg Pack', '25 Kg Bulk'],
-      nutritionHighlights: [
-        { label: 'Protein', value: '22g/100g' },
-        { label: 'Fiber', value: '10g/100g' },
-        { label: 'Iron', value: '4.8mg/100g' },
-      ],
-      useCases: ['Pakoras', 'Laddu', 'Kadhi', 'Face Packs'],
+      useCases: [L('Pakoras', 'पकौड़े'), L('Laddoo', 'लड्डू'), L('Kadhi', 'कढ़ी'), L('Cheela', 'चीला')],
       color: 'brown',
       journeyType: 'wheat',
     },
@@ -146,22 +127,15 @@ const Products = () => {
       name: t('products.daliya'),
       subtitle: t('products.daliyaSubtitle'),
       description: t('products.daliyaDesc'),
-      image: '/images/products/daliya-product.png',
+      image: imageOf('daliya'),
       features: [
-        'High fiber content',
-        'Easy to digest',
-        'Rich in nutrients',
-        'No artificial additives',
-        'Fresh processing',
-        'Premium wheat quality',
+        L('Broken wheat from our family farm', 'हमारे परिवार के खेत का टूटा गेहूं'),
+        L('Cleaned and sorted', 'साफ़ और छंटा हुआ'),
+        L('500 g to 25 kg packs', '500 ग्राम से 25 किलो तक के पैक'),
+        L('25 kg bags for hostels and mess', 'हॉस्टल और मेस के लिए 25 किलो की बोरी'),
       ],
       packaging: ['500g Pack', '1 Kg Pack', '5 Kg Pack', '25 Kg Bulk'],
-      nutritionHighlights: [
-        { label: 'Protein', value: '12g/100g' },
-        { label: 'Fiber', value: '18g/100g' },
-        { label: 'Iron', value: '3.9mg/100g' },
-      ],
-      useCases: ['Daliya Khichdi', 'Sweet Daliya', 'Upma', 'Porridge'],
+      useCases: [L('Daliya Khichdi', 'दलिया खिचड़ी'), L('Sweet Daliya', 'मीठा दलिया'), L('Upma', 'उपमा'), L('Lapsi', 'लापसी')],
       color: 'golden',
       journeyType: 'wheat',
     },
@@ -169,28 +143,25 @@ const Products = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Buy Premium Atta, Rice, Besan, Dal & Daliya Online | Madhu Grains Products</title>
-        <meta
-          name="description"
-          content="Shop premium quality Atta (wheat flour), Rice, Besan (gram flour), Chana Dal & Daliya (broken wheat) from Madhu Grains. 100% natural, stone-ground, farm-fresh grains. Best prices for wholesale & retail. Order now!"
-        />
-        <meta
-          name="keywords"
-          content="buy atta online, buy rice online, buy besan online, buy dal online, buy daliya online, wheat flour, chakki atta, basmati rice, gram flour, chickpea flour, chana dal, broken wheat, dalia, premium grains, wholesale grains, retail grains, organic flour, natural grains, madhu grains products"
-        />
-        <link rel="canonical" href="https://madhugrains.com/products" />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="Buy Premium Atta, Rice, Besan, Dal & Daliya | Madhu Grains Products" />
-        <meta property="og:description" content="Shop premium quality Atta, Rice, Besan, Dal & Daliya. 100% natural, stone-ground, farm-fresh grains at best prices." />
-        <meta property="og:url" content="https://madhugrains.com/products" />
-        <meta property="og:type" content="website" />
-
-        {/* Twitter */}
-        <meta name="twitter:title" content="Buy Premium Atta, Rice, Besan, Dal & Daliya | Madhu Grains" />
-        <meta name="twitter:description" content="Shop premium quality Atta, Rice, Besan, Dal & Daliya. 100% natural, stone-ground, farm-fresh grains." />
-      </Helmet>
+      <SEO
+        title="Buy Chakki Atta, Rice, Chana Dal, Besan & Daliya – Retail & Wholesale | Madhu Grains"
+        description="All Madhu Grains products: stone chakki atta, long grain rice, chana dal, besan and daliya from Bainganiya, Narmadapuram (MP), in 500 g to 25 kg packs. Order online or on WhatsApp."
+        path="/products"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'Madhu Grains products',
+            itemListElement: PRODUCT_PAGES.map((pp, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              url: `${SITE_URL}/${pp.slug}`,
+              name: pp.en.name,
+            })),
+          },
+          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]),
+        ]}
+      />
 
       <main className="products-page">
         {/* Hero Section */}
@@ -248,8 +219,9 @@ const Products = () => {
                     <div className={`product-image-wrapper product-image-${product.color}`}>
                       <img
                         src={product.image}
-                        alt={`${product.name} - Premium quality ${product.id === 'atta' ? 'wheat flour' : product.id === 'besan' ? 'gram flour' : product.id === 'gram-dal' ? 'chana dal' : product.id === 'daliya' ? 'broken wheat' : product.id} from Madhu Grains`}
-                        title={`Buy ${product.name} Online - Madhu Grains`}
+                        alt={`${product.name} from Madhu Grains, Bainganiya, Madhya Pradesh`}
+                        width="720"
+                        height="560"
                         loading="lazy"
                         onError={(e) => {
                           e.target.style.display = 'none';
@@ -269,8 +241,13 @@ const Products = () => {
                       {product.icon}
                     </div>
                     <span className="product-subtitle">{product.subtitle}</span>
-                    <h2 className="product-name">{product.name}</h2>
+                    <h2 className="product-name">
+                      <Link to={`/${slugOf(product.id)}`}>{product.name}</Link>
+                    </h2>
                     <p className="product-description">{product.description}</p>
+                    <Link className="product-more-link" to={`/${slugOf(product.id)}`}>
+                      {L('Full details, uses and questions', 'पूरी जानकारी, उपयोग और सवाल-जवाब')} <ArrowRight size={16} />
+                    </Link>
 
                     {/* Varieties if any */}
                     {product.varieties && (
@@ -296,18 +273,6 @@ const Products = () => {
                       ))}
                     </div>
 
-                    {/* Nutrition Highlights */}
-                    {/* <div className="nutrition-highlights">
-                      <h4>Nutrition Highlights (per 100g)</h4>
-                      <div className="nutrition-grid">
-                        {product.nutritionHighlights.map((item, i) => (
-                          <div key={i} className="nutrition-item">
-                            <span className="nutrition-value">{item.value}</span>
-                            <span className="nutrition-label">{item.label}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div> */}
 
                     {/* Use Cases */}
                     <div className="product-use-cases">

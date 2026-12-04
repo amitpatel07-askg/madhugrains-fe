@@ -19,9 +19,9 @@ const HeroSection = () => {
   };
 
   const facts = [
-    { value: '100%', label: t('home.factFresh') },
-    { value: '0', label: t('home.factChemicals') },
+    { value: '1', label: t('home.factFarm') },
     { value: '5', label: t('home.factProducts') },
+    { value: '1–25 kg', label: t('home.factPacks') },
   ];
 
   return (
@@ -86,7 +86,7 @@ const HeroSection = () => {
           </div>
 
           <div className="hm-hero-thumb">
-            <img src={attaImg} alt="Madhu Grains chakki atta with fresh rotis" width="720" height="562" loading="lazy" />
+            <img src={attaImg} alt="Madhu Grains chakki atta with rotis" width="720" height="562" loading="lazy" />
           </div>
 
           <div className="hm-hero-float hm-hero-float--a">

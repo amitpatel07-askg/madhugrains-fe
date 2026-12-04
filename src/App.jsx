@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { LanguageProvider } from './context/LanguageContext';
@@ -9,13 +9,20 @@ import About from './pages/About/About';
 import Products from './pages/Products/Products';
 import Philosophy from './pages/Philosophy/Philosophy';
 import Contact from './pages/Contact/Contact';
-import AdminLogin from './pages/Admin/AdminLogin';
-import AdminDashboard from './pages/Admin/AdminDashboard';
+import ProductDetail from './pages/SeoPages/ProductDetail';
+import Wholesale from './pages/SeoPages/Wholesale';
+import Faq from './pages/SeoPages/Faq';
+import Privacy from './pages/SeoPages/Privacy';
+import NotFound from './pages/SeoPages/NotFound';
 import ChatBot from './components/ChatBot';
 import VisitorPopup from './components/VisitorPopup';
 import LanguagePopup from './components/LanguagePopup/LanguagePopup';
 import { wakeApi } from './lib/api';
 import './styles/App.css';
+
+// Admin screens are loaded only when someone opens /admin, so customers never download them.
+const AdminLogin = lazy(() => import('./pages/Admin/AdminLogin'));
+const AdminDashboard = lazy(() => import('./pages/Admin/AdminDashboard'));
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -56,11 +63,13 @@ function App() {
           <ScrollToTop />
           {isAdminRoute ? (
             // Admin routes without header/footer
-            <Routes>
-              <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin/dashboard" element={<AdminDashboard />} />
-              <Route path="/admin" element={<AdminLogin />} />
-            </Routes>
+            <Suspense fallback={null}>
+              <Routes>
+                <Route path="/admin/login" element={<AdminLogin />} />
+                <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route path="/admin" element={<AdminLogin />} />
+              </Routes>
+            </Suspense>
           ) : (
             // Public routes with header/footer
             <PublicLayout>
@@ -68,8 +77,14 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/products" element={<Products />} />
+                <Route path="/wholesale" element={<Wholesale />} />
+                <Route path="/faq" element={<Faq />} />
+                <Route path="/privacy-policy" element={<Privacy />} />
                 <Route path="/philosophy" element={<Philosophy />} />
                 <Route path="/contact" element={<Contact />} />
+                {/* Product pages live at the top level (/chakki-atta); unknown slugs show the not-found page. */}
+                <Route path="/:slug" element={<ProductDetail />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </PublicLayout>
           )}

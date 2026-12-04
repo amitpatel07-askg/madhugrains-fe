@@ -1,5 +1,6 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/SEO';
+import { organizationSchema, breadcrumbSchema } from '../../seo/site';
 import { Link } from 'react-router-dom';
 import {
   Heart,
@@ -41,39 +42,20 @@ const About = () => {
     },
   ];
 
+  // Only things that have already happened. Add a new entry when it is true, never in advance.
   const milestones = [
-    { year: '2026', event: 'Madhu Grains founded with a vision of farm-fresh quality' },
-    { year: '2026', event: 'First processing unit established in Bainganiya' },
-    { year: '2027', event: 'Expanded delivery across Madhya Pradesh' },
-    { year: '2027', event: 'Launched wholesale distribution network' },
-    { year: '2028', event: 'Reached 1000+ happy families milestone' },
-    { year: '2028', event: 'Expanded product range with Gram Dal and Besan' },
+    { year: '2026', event: t('aboutPage.milestone1') },
+    { year: '2026', event: t('aboutPage.milestone2') },
   ];
 
   return (
     <>
-      <Helmet>
-        <title>About Madhu Grains | Premium Atta, Rice, Besan, Dal & Daliya Manufacturer</title>
-        <meta
-          name="description"
-          content="Learn about Madhu Grains - leading manufacturer of premium Atta, Rice, Besan, Dal & Daliya. Family-owned business with traditional stone grinding, farm-fresh quality, and commitment to purity since generations."
-        />
-        <meta
-          name="keywords"
-          content="about madhu grains, grain manufacturer india, atta manufacturer, rice supplier, besan producer, dal supplier, daliya manufacturer, family grain business, traditional flour mill, stone ground flour"
-        />
-        <link rel="canonical" href="https://madhugrains.com/about" />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="About Madhu Grains | Premium Grain Manufacturer" />
-        <meta property="og:description" content="Family-owned premium grain manufacturer with traditional stone grinding and farm-fresh quality." />
-        <meta property="og:url" content="https://madhugrains.com/about" />
-        <meta property="og:type" content="website" />
-
-        {/* Twitter */}
-        <meta name="twitter:title" content="About Madhu Grains | Premium Grain Manufacturer" />
-        <meta name="twitter:description" content="Family-owned premium grain manufacturer with traditional stone grinding and farm-fresh quality." />
-      </Helmet>
+      <SEO
+        title="About Madhu Grains – A Farming Family from Bainganiya, Narmadapuram MP"
+        description="Madhu Grains is a farming family in Bainganiya, Sohagpur, Narmadapuram (MP) that grows wheat and rice and grinds chakki atta, selling direct to homes, shops and kitchens without middlemen."
+        path="/about"
+        jsonLd={[organizationSchema(), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])]}
+      />
 
       <main className="about-page">
         {/* Hero Section */}
@@ -100,9 +82,9 @@ const About = () => {
                 <div className="story-image-wrapper">
                   <div className="story-image-main">
                     <img
-                      src="/images/about-story.png"
-                      alt="Madhu Grains family farming heritage - Traditional grain farming and stone grinding since generations"
-                      title="Madhu Grains - Premium Atta, Rice, Besan, Dal & Daliya Manufacturer"
+                      src="/images/about-story.webp"
+                      alt="The Madhu Grains family farm in Bainganiya, Madhya Pradesh"
+                      title="Madhu Grains - Chakki Atta, Rice, Chana Dal, Besan and Daliya"
                       loading="lazy"
                       onError={(e) => {
                         e.target.style.display = 'none';

@@ -437,3 +437,9 @@
     display: none;
   }
 }
+
+/* With six menu links there is no room for the number beside them on mid-size screens: keep just the phone icon. */
+.header-phone { white-space: nowrap; }
+@media (max-width: 1180px) {
+  .header-phone span { display: none; }
+}

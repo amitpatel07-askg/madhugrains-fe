@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/SEO';
+import { localBusinessSchema, breadcrumbSchema } from '../../seo/site';
 import {
   Phone,
   Mail,
@@ -128,28 +129,12 @@ const Contact = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Contact Madhu Grains | Order Atta, Rice, Besan, Dal & Daliya | Wholesale Inquiries</title>
-        <meta
-          name="description"
-          content="Contact Madhu Grains for retail orders, wholesale inquiries, or bulk purchase of Atta, Rice, Besan, Dal & Daliya. Call +91 74892 54540 or WhatsApp us. Fast delivery across India!"
-        />
-        <meta
-          name="keywords"
-          content="contact madhu grains, buy atta wholesale, buy rice wholesale, besan supplier contact, dal distributor, daliya bulk order, grain wholesale india, flour supplier contact, order grains online"
-        />
-        <link rel="canonical" href="https://madhugrains.com/contact" />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="Contact Madhu Grains | Order Premium Grains" />
-        <meta property="og:description" content="Contact us for retail orders, wholesale inquiries, or bulk purchase of Atta, Rice, Besan, Dal & Daliya." />
-        <meta property="og:url" content="https://madhugrains.com/contact" />
-        <meta property="og:type" content="website" />
-
-        {/* Twitter */}
-        <meta name="twitter:title" content="Contact Madhu Grains | Order Premium Grains" />
-        <meta name="twitter:description" content="Contact us for retail orders, wholesale inquiries, or bulk purchase of premium grains." />
-      </Helmet>
+      <SEO
+        title="Contact Madhu Grains – Orders & Wholesale Enquiries | Bainganiya, Narmadapuram MP"
+        description="Call or WhatsApp +91 74892 54540 to order chakki atta, rice, chana dal, besan and daliya, or for bulk rates. Madhu Grains, Bainganiya, Sohagpur, Narmadapuram, Madhya Pradesh 461771."
+        path="/contact"
+        jsonLd={[localBusinessSchema(), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])]}
+      />
 
       <main className="contact-page">
         {/* Hero Section */}

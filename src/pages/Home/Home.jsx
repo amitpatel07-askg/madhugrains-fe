@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/SEO';
+import { organizationSchema, websiteSchema, localBusinessSchema } from '../../seo/site';
 import { useLanguage } from '../../context/LanguageContext';
 import HeroSection from './sections/HeroSection';
 import ProductMarquee from './sections/ProductMarquee';
@@ -39,48 +40,15 @@ const Home = () => {
   const { language } = useLanguage();
   useReveal([language]);
 
-  const homeStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Madhu Grains - Premium Atta, Rice, Besan, Dal & Daliya",
-    "description": "Buy premium quality Atta, Rice, Besan, Dal & Daliya from Madhu Grains. 100% natural, farm-fresh grains with traditional stone grinding.",
-    "url": "https://madhugrains.com/",
-    "mainEntity": {
-      "@type": "Organization",
-      "name": "Madhu Grains",
-      "url": "https://madhugrains.com"
-    }
-  };
-
   return (
     <>
-      <Helmet>
-        <title>Madhu Grains | Buy Premium Atta, Rice, Besan, Dal & Daliya Online | Farm Fresh Quality</title>
-        <meta
-          name="description"
-          content="Buy premium quality Atta, Rice, Besan, Chana Dal & Daliya from Madhu Grains. 100% natural, farm-fresh grains with traditional stone grinding. Best wholesale & retail prices. Order online today!"
-        />
-        <meta
-          name="keywords"
-          content="atta, wheat flour, chakki atta, rice, basmati rice, besan, gram flour, chana dal, dal, daliya, broken wheat, dalia, premium grains, farm fresh, organic flour, natural grains, buy atta online, buy rice online, buy besan online, buy dal online, buy daliya online, madhu grains, indian grains, wholesale grains"
-        />
-        <link rel="canonical" href="https://madhugrains.com/" />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="Madhu Grains | Premium Atta, Rice, Besan, Dal & Daliya" />
-        <meta property="og:description" content="Buy premium quality farm-fresh Atta, Rice, Besan, Dal & Daliya. 100% natural with traditional stone grinding. Best prices!" />
-        <meta property="og:url" content="https://madhugrains.com/" />
-        <meta property="og:type" content="website" />
-
-        {/* Twitter */}
-        <meta name="twitter:title" content="Madhu Grains | Premium Atta, Rice, Besan, Dal & Daliya" />
-        <meta name="twitter:description" content="Buy premium quality farm-fresh Atta, Rice, Besan, Dal & Daliya. 100% natural with traditional stone grinding." />
-
-        {/* Structured Data */}
-        <script type="application/ld+json">
-          {JSON.stringify(homeStructuredData)}
-        </script>
-      </Helmet>
+      <SEO
+        title="Chakki Atta, Rice & Chana Dal – Wholesale & Retail | Madhu Grains, Narmadapuram MP"
+        description="Stone chakki atta, long grain rice, chana dal, besan and daliya from our family farm in Bainganiya, Narmadapuram (MP). 1 kg to 25 kg packs for homes, kirana shops, hotels and mess. Order on WhatsApp."
+        path="/"
+        imageAlt="Madhu Grains chakki atta and rice from Bainganiya, Madhya Pradesh"
+        jsonLd={[organizationSchema(), websiteSchema(), localBusinessSchema()]}
+      />
 
       <div className="home-page">
         <HeroSection />

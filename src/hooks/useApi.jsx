@@ -119,7 +119,7 @@ export function useProducts(category = null) {
       const staticProducts = [
         {
           id: 'rice',
-          name: 'Premium Rice',
+          name: 'Long Grain Rice',
           category: 'rice',
           price: 80,
           unit: 'kg',
@@ -127,7 +127,7 @@ export function useProducts(category = null) {
         },
         {
           id: 'atta',
-          name: 'Premium Chakki Atta',
+          name: 'Chakki Atta',
           category: 'atta',
           price: 55,
           unit: 'kg',
@@ -135,7 +135,7 @@ export function useProducts(category = null) {
         },
         {
           id: 'gram-dal',
-          name: 'Gram Dal',
+          name: 'Chana Dal',
           category: 'dal',
           price: 130,
           unit: 'kg',
@@ -143,7 +143,7 @@ export function useProducts(category = null) {
         },
         {
           id: 'besan',
-          name: 'Fresh Besan',
+          name: 'Besan',
           category: 'besan',
           price: 90,
           unit: 'kg',

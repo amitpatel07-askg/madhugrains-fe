@@ -210,7 +210,7 @@ const VisitorPopup = () => {
                 <div className="visitor-popup-banner">
                   <img
                     src={popupImage}
-                    alt="Madhu Grains - Farm Fresh Premium Grains"
+                    alt="Madhu Grains - grain from our family farm"
                   />
                 </div>
 

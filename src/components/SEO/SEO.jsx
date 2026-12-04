@@ -1,50 +1,54 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { SITE_NAME, DEFAULT_IMAGE, fullUrl, fullImage } from '../../seo/site';
 
+// One set of search and share tags per page. `path` is the page's own address ("/chakki-atta"),
+// `jsonLd` is one schema.org object or a list of them. Pages that must not appear in Google pass noindex.
 const SEO = ({
   title,
   description,
-  keywords,
-  image = '/images/og-image.jpg',
-  url,
+  path = '/',
+  image = DEFAULT_IMAGE,
+  imageAlt,
   type = 'website',
-  structuredData
+  jsonLd,
+  noindex = false,
+  keywords,
 }) => {
-  const siteUrl = 'https://madhugrains.com';
-  const fullUrl = url ? `${siteUrl}${url}` : siteUrl;
-  const fullImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
+  const url = fullUrl(path);
+  const img = fullImage(image);
+  const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (
-    <Helmet>
-      {/* Primary Meta Tags */}
+    <Helmet prioritizeSeoTags>
+      <html lang="en-IN" />
       <title>{title}</title>
-      <meta name="title" content={title} />
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
-      <link rel="canonical" href={fullUrl} />
+      <meta
+        name="robots"
+        content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+      />
+      {!noindex && <link rel="canonical" href={url} />}
 
-      {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
-      <meta property="og:url" content={fullUrl} />
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={fullImage} />
-      <meta property="og:site_name" content="Madhu Grains" />
+      <meta property="og:image" content={img} />
+      {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
       <meta property="og:locale" content="en_IN" />
+      <meta property="og:locale:alternate" content="hi_IN" />
 
-      {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:url" content={fullUrl} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={fullImage} />
+      <meta name="twitter:image" content={img} />
 
-      {/* Structured Data */}
-      {structuredData && (
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      )}
+      {blocks.map((b, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(b)}</script>
+      ))}
     </Helmet>
   );
 };

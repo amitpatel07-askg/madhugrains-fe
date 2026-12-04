@@ -13,10 +13,11 @@ const WhyChooseUs = () => {
     description: t(`whyChooseUs.reason${i + 1}Desc`),
   }));
 
-  // Only facts the site can stand behind: no customer counts, cities or ratings.
+  // Only facts the site can stand behind: no customer counts, cities, ratings,
+  // percentages or "free-from" claims.
   const stats = [
-    { value: '100%', label: t('whyChooseUs.statFarmFresh') },
-    { value: '0%', label: t('whyChooseUs.statChemicals') },
+    { value: '1', label: t('whyChooseUs.statFarm') },
+    { value: '1–25 kg', label: t('whyChooseUs.statPacks') },
     { value: '5', label: t('home.statProducts') },
     { value: t('home.statChakkiValue'), label: t('home.statChakki') },
   ];

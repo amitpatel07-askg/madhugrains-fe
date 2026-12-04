@@ -1,5 +1,5 @@
 /*
- * Home page: "चक्की और सूप" (the stone mill and the winnowing fan) for Chakki Atta and Premium Rice.
+ * Home page: "चक्की और सूप" (the stone mill and the winnowing fan) for Chakki Atta and Rice.
  * Everything is drawn in Canvas 2D from code; each scene uses a 300 x 400 unit space scaled to its canvas.
  *
  *   const a = mount(sectionElement, { lang: 'en' | 'hi', reducedMotion?, onOrder(product, kg) {} });
@@ -12,13 +12,13 @@
 var STRINGS = {
   en: {
     eyebrow: 'The stone mill & the winnowing fan',
-    t1: 'Chakki Atta', tAnd: '&', t2: 'Premium Rice',
+    t1: 'Chakki Atta', tAnd: '&', t2: 'Rice',
     lead: 'Two old kitchen tools, for the two grains we bring from our family farms in Bainganiya, Madhya Pradesh.',
     attaSub: 'Stone-ground wheat flour', attaName: 'Chakki Atta',
     attaLine: 'Stone-ground wheat flour, for soft rotis at every meal.',
     attaHint: 'Hold to grind',
     attaAria: 'Stone mill. Press and hold, or hold the Space key, to turn it faster.',
-    riceSub: 'Long-grain rice', riceName: 'Premium Rice',
+    riceSub: 'Long-grain rice', riceName: 'Long Grain Rice',
     riceLine: 'Long-grain rice for the everyday family table.',
     riceHint: 'Hold to winnow',
     riceAria: 'Winnowing fan. Press and hold, or hold the Space key, to toss the rice faster.',
@@ -27,13 +27,13 @@ var STRINGS = {
   },
   hi: {
     eyebrow: 'चक्की और सूप',
-    t1: 'चक्की आटा', tAnd: 'और', t2: 'प्रीमियम चावल',
+    t1: 'चक्की आटा', tAnd: 'और', t2: 'चावल',
     lead: 'रसोई के दो पुराने साथी, और बैंगनिया, मध्य प्रदेश के हमारे अपने खेतों से आटा और चावल।',
     attaSub: 'चक्की में पिसा गेहूँ का आटा', attaName: 'चक्की आटा',
     attaLine: 'पत्थर की चक्की पर पिसा आटा, नरम रोटियों के लिए।',
     attaHint: 'दबाए रखें, चक्की चलेगी',
     attaAria: 'पत्थर की चक्की। दबाकर रखें या स्पेस बटन दबाए रखें, चक्की तेज़ चलेगी।',
-    riceSub: 'लंबे दाने वाला चावल', riceName: 'प्रीमियम चावल',
+    riceSub: 'लंबे दाने वाला चावल', riceName: 'लंबे दाने का चावल',
     riceLine: 'लंबे दाने वाला चावल, घर की रोज़ की थाली के लिए।',
     riceHint: 'दबाए रखें, सूप फटकेगा',
     riceAria: 'बाँस का सूप। दबाकर रखें या स्पेस बटन दबाए रखें, चावल तेज़ फटकेगा।',

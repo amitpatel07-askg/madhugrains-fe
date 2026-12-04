@@ -12,13 +12,12 @@ const ServiceAreas = () => {
           <div className="service-areas-content">
             <span className="section-subtitle">Where We Serve</span>
             <h2 className="section-title">
-              Delivering Freshness Across <span className="text-golden">Madhya Pradesh</span>
+              From Our Farm, Across <span className="text-golden">Madhya Pradesh</span>
             </h2>
             <p className="service-description">
-              From our processing center in Bainganiya, we deliver farm-fresh grains to
-              homes and businesses across Madhya Pradesh. Whether you're
-              a household, retailer, or restaurant, we ensure timely delivery of quality
-              products.
+              From our family farm in Bainganiya, we supply atta, rice, chana dal, besan and
+              daliya to homes, kirana shops, hotels and dhabas. Order on WhatsApp or phone
+              and we will tell you the delivery time for your area.
             </p>
 
             <div className="service-features">
@@ -27,8 +26,8 @@ const ServiceAreas = () => {
                   <Truck size={24} />
                 </div>
                 <div className="service-feature-text">
-                  <h4>Fast Delivery</h4>
-                  <p>Timely delivery across Madhya Pradesh</p>
+                  <h4>Delivery</h4>
+                  <p>Orders by WhatsApp and phone</p>
                 </div>
               </div>
               <div className="service-feature">
@@ -36,8 +35,8 @@ const ServiceAreas = () => {
                   <MapPin size={24} />
                 </div>
                 <div className="service-feature-text">
-                  <h4>Growing Network</h4>
-                  <p>Expanding to serve you better</p>
+                  <h4>Bulk Supply</h4>
+                  <p>25 kg bags for shops, hotels and caterers</p>
                 </div>
               </div>
             </div>
@@ -94,8 +93,8 @@ const ServiceAreas = () => {
                 <div className="area-item">
                   <Truck size={16} />
                   <div className="area-info">
-                    <span className="area-city">Pan MP Delivery</span>
-                    <span className="area-status">Available</span>
+                    <span className="area-city">Madhya Pradesh</span>
+                    <span className="area-status">Ask us about your area</span>
                   </div>
                 </div>
               </div>

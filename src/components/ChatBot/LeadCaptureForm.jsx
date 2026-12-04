@@ -88,19 +88,19 @@ const LeadCaptureForm = ({ onSubmit, language, isMandatory = false }) => {
             {isHindi ? 'किस उत्पाद में रुचि है...' : 'Interested In...'}
           </option>
           <option value="atta">
-            {isHindi ? 'प्रीमियम चक्की आटा' : 'Premium Chakki Atta'}
+            {isHindi ? 'चक्की आटा' : 'Chakki Atta'}
           </option>
           <option value="rice">
-            {isHindi ? 'प्रीमियम चावल' : 'Premium Rice'}
+            {isHindi ? 'लंबे दाने का चावल' : 'Long Grain Rice'}
           </option>
           <option value="gram-dal">
             {isHindi ? 'चना दाल' : 'Gram Dal'}
           </option>
           <option value="besan">
-            {isHindi ? 'ताज़ा बेसन' : 'Fresh Besan'}
+            {isHindi ? 'बेसन' : 'Besan'}
           </option>
           <option value="daliya">
-            {isHindi ? 'प्रीमियम दलिया' : 'Premium Daliya'}
+            {isHindi ? 'दलिया' : 'Daliya'}
           </option>
           <option value="all">
             {isHindi ? 'सभी उत्पाद' : 'All Products'}

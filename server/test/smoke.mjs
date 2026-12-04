@@ -45,7 +45,7 @@ try {
   ok(r.status === 400 && /mobile/.test(r.data.detail), 'bad phone number rejected with a clear message');
   r = await call('POST', '/contact', { name: 'Bot', phone: '9876543210', message: 'spam', website: 'http://spam.example' });
   ok(r.status === 200, 'honeypot submission quietly accepted (and dropped)');
-  r = await call('POST', '/orders', { product_id: 'atta', product_name: 'Premium Chakki Atta', packaging_size: '10 Kg Pack', quantity: 3, customer_name: 'Sunita', customer_phone: '+91 91234 56789', customer_email: 'sunita@example.com', customer_address: 'Ward 5', customer_city: 'Itarsi', customer_pincode: '461111', notes: 'Call after 5 pm' });
+  r = await call('POST', '/orders', { product_id: 'atta', product_name: 'Chakki Atta', packaging_size: '10 Kg Pack', quantity: 3, customer_name: 'Sunita', customer_phone: '+91 91234 56789', customer_email: 'sunita@example.com', customer_address: 'Ward 5', customer_city: 'Itarsi', customer_pincode: '461111', notes: 'Call after 5 pm' });
   ok(r.status === 200 && r.data.order_id, 'order saved');
   r = await call('POST', '/orders', { product_name: 'Atta', quantity: 0, customer_name: 'A', customer_phone: '9123456789' });
   ok(r.status === 400, 'order with quantity 0 rejected');

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/SEO';
+import { breadcrumbSchema } from '../../seo/site';
 import { Link } from 'react-router-dom';
 import {
   Wheat,
@@ -63,14 +64,12 @@ const Philosophy = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Our Philosophy | Madhu Grains - Direct from Farms, Pure & Fresh</title>
-        <meta
-          name="description"
-          content="Discover Madhu Grains' farm-to-home philosophy. Learn how we eliminate middlemen, support farmers, and deliver pure, fresh grains directly from our fields to your kitchen."
-        />
-        <link rel="canonical" href="https://madhugrains.com/philosophy" />
-      </Helmet>
+      <SEO
+        title="Our Way of Working – From Our Farm to Your Kitchen, No Middlemen | Madhu Grains"
+        description="How Madhu Grains works: we grow wheat and rice on our family farm in Bainganiya, Narmadapuram, grind atta on a stone chakki, and sell directly to homes, shops and kitchens."
+        path="/philosophy"
+        jsonLd={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Our way of working', path: '/philosophy' }])}
+      />
 
       <main className="philosophy-page">
         {/* Hero Section */}
@@ -97,7 +96,7 @@ const Philosophy = () => {
                 <div className="statement-image-wrapper">
                   <div className="statement-image-main">
                     <img
-                      src="/images/philosophy-farm.jpg"
+                      src="/images/philosophy-farm.webp"
                       alt="Madhu Grains farm philosophy"
                       onError={(e) => {
                         e.target.style.display = 'none';

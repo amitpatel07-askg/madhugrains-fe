@@ -34,6 +34,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Save every page as finished HTML (+ 404.html and sitemap.xml) so search engines and link previews see it.
+      - name: Install Chromium for prerendering
+        run: npx playwright install --with-deps chromium
+
+      - name: Prerender pages
+        run: npm run prerender
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 

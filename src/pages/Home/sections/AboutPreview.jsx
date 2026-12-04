@@ -14,10 +14,10 @@ const AboutPreview = () => {
       <div className="container hm-about-grid">
         <div className="hm-about-visual reveal">
           <div className="hm-about-main">
-            <img src={farmImg} alt="Hands holding fresh wheat in a Madhu Grains field" loading="lazy" width="900" height="900" />
+            <img src={farmImg} alt="Hands holding wheat in the Madhu Grains family field" loading="lazy" width="900" height="900" />
           </div>
           <div className="hm-about-inset">
-            <img src={familyImg} alt="Three generations of the Madhu Grains farming family" loading="lazy" width="720" height="731" />
+            <img src={familyImg} alt="The Madhu Grains farming family" loading="lazy" width="720" height="731" />
           </div>
           <div className="hm-about-badge">
             <span>{t('aboutPreview.since')}</span>

@@ -156,16 +156,16 @@ const ProcessJourney = ({ productType = 'wheat' }) => {
           icon: <Tractor size={40} />,
           title: 'Harvesting',
           subtitle: 'Farm Collection',
-          description: 'Paddy is carefully harvested and dried naturally under the sun.',
+          description: 'The ripe paddy is cut and dried before it goes to the mill.',
           animation: 'tractor',
           color: '#8BC34A',
         },
         {
           id: 5,
           icon: <Truck size={40} />,
-          title: 'To Processing Unit',
+          title: 'To the Mill',
           subtitle: 'Safe Transport',
-          description: 'Dried paddy is transported to our rice mill for processing.',
+          description: 'The dried paddy is taken to the mill in covered bags.',
           animation: 'truck',
           color: '#795548',
         },
@@ -173,8 +173,8 @@ const ProcessJourney = ({ productType = 'wheat' }) => {
           id: 6,
           icon: <Factory size={40} />,
           title: 'De-husking & Milling',
-          subtitle: 'Quality Processing',
-          description: 'Paddy is de-husked and milled to produce clean, polished rice.',
+          subtitle: 'Paddy to Rice',
+          description: 'The husk is taken off and the paddy is milled into rice.',
           animation: 'factory',
           color: '#607D8B',
         },
@@ -182,17 +182,17 @@ const ProcessJourney = ({ productType = 'wheat' }) => {
           id: 7,
           icon: <Sparkles size={40} />,
           title: 'Grading & Sorting',
-          subtitle: 'Premium Selection',
-          description: 'Rice is graded by size and quality, removing broken grains.',
+          subtitle: 'Cleaning',
+          description: 'The rice is cleaned and sorted by hand before packing.',
           animation: 'sparkles',
           color: '#FF9800',
         },
         {
           id: 8,
           icon: <Package size={40} />,
-          title: 'Fresh Packaging',
-          subtitle: 'Sealed Quality',
-          description: 'Premium rice is packed in moisture-proof bags to maintain freshness.',
+          title: 'Packing',
+          subtitle: '1 kg to 25 kg',
+          description: 'The rice is packed in 1, 5 and 10 kg packs and 25 kg bulk bags.',
           animation: 'package',
           color: '#9C27B0',
         },
@@ -201,7 +201,7 @@ const ProcessJourney = ({ productType = 'wheat' }) => {
           icon: <Home size={40} />,
           title: 'To Your Kitchen',
           subtitle: 'Farm to Home',
-          description: 'Fresh, aromatic rice delivered to your doorstep for perfect biryanis!',
+          description: 'Order on WhatsApp or phone, and the rice comes to your door – for pulao, khichdi and everyday meals.',
           animation: 'home',
           color: '#2E5B2E',
         },
@@ -386,20 +386,20 @@ const ProcessJourney = ({ productType = 'wheat' }) => {
         {/* Quick Stats */}
         <div className="process-stats">
           <div className="process-stat">
-            <span className="stat-value">100%</span>
-            <span className="stat-label">{t('journey.naturalProcess')}</span>
+            <span className="stat-value">1</span>
+            <span className="stat-label">{t('journey.statFarm')}</span>
           </div>
           <div className="process-stat">
-            <span className="stat-value">0%</span>
-            <span className="stat-label">{t('journey.chemicalsAdded')}</span>
+            <span className="stat-value">{t('home.statChakkiValue')}</span>
+            <span className="stat-label">{t('journey.statChakki')}</span>
           </div>
           <div className="process-stat">
-            <span className="stat-value">48hrs</span>
-            <span className="stat-label">{t('journey.farmToPack')}</span>
+            <span className="stat-value">1–25 kg</span>
+            <span className="stat-label">{t('journey.statPacks')}</span>
           </div>
           <div className="process-stat">
-            <span className="stat-value">24hrs</span>
-            <span className="stat-label">{t('journey.deliveryTime')}</span>
+            <span className="stat-value">WhatsApp</span>
+            <span className="stat-label">{t('journey.statOrder')}</span>
           </div>
         </div>
       </div>
