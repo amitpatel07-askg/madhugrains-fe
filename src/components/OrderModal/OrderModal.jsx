@@ -11,7 +11,7 @@ const OrderModal = ({ isOpen, onClose, product }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
-    packaging_size: product?.packaging?.[0] || '1 Kg Pack',
+    packaging_size: product?.defaultPack || product?.packaging?.[0] || '1 Kg Pack',
     quantity: 1,
     customer_name: '',
     customer_email: '',
@@ -22,9 +22,10 @@ const OrderModal = ({ isOpen, onClose, product }) => {
     notes: ''
   });
 
-  // Start each product on its own first pack size (Dal/Besan/Daliya start at 500 g, Atta/Rice at 1 kg).
+  // Start each product on its own first pack size (Dal/Besan/Daliya start at 500 g, Atta/Rice at 1 kg),
+  // or on the pack the visitor has already picked (product.defaultPack, from the balance on the home page).
   useEffect(() => {
-    if (product) setFormData(prev => ({ ...prev, packaging_size: product.packaging?.[0] || '1 Kg Pack' }));
+    if (product) setFormData(prev => ({ ...prev, packaging_size: product.defaultPack || product.packaging?.[0] || '1 Kg Pack' }));
   }, [product]);
 
   if (!isOpen || !product) return null;
@@ -76,7 +77,7 @@ const OrderModal = ({ isOpen, onClose, product }) => {
   const handleClose = () => {
     setStep(1);
     setFormData({
-      packaging_size: product?.packaging?.[0] || '1 Kg Pack',
+      packaging_size: product?.defaultPack || product?.packaging?.[0] || '1 Kg Pack',
       quantity: 1,
       customer_name: '',
       customer_email: '',
