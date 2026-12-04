@@ -2,9 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Wheat, Droplets } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
 import OrderModal from '../../../components/OrderModal';
-import attaImg from '../img/atta.jpg';
-import riceImg from '../img/rice.jpg';
-import './tarazu/tarazu.css';
+import './chakki/chakki.css';
 
 // Same ids, pack names and colours as the product cards, so the order form behaves identically.
 const PACKS = ['1 Kg Pack', '5 Kg Pack', '10 Kg Pack', '25 Kg Bulk'];
@@ -13,9 +11,9 @@ const PRODUCTS = {
   rice: { id: 'rice', nameKey: 'products.rice', color: 'cream', icon: <Droplets size={40} /> },
 };
 
-// The brass balance ("tarazu"): pick a weight, watch atta or rice being weighed, order that pack.
+// "चक्की और सूप": a stone mill grinding atta beside a bamboo winnowing fan tossing rice.
 // The drawing code is loaded only when the section is about to scroll into view.
-const GrainBalance = () => {
+const ChakkiSoop = () => {
   const { t, language } = useLanguage();
   const sectionRef = useRef(null);
   const animRef = useRef(null);
@@ -30,17 +28,15 @@ const GrainBalance = () => {
     let io = null;
 
     const start = () => {
-      import('./tarazu/tarazuAnim.js')
+      import('./chakki/chakkiAnim.js')
         .then(({ mount }) => {
           if (cancelled || animRef.current) return;
           animRef.current = mount(el, {
             lang: langRef.current,
-            titleId: 'hm-balance-title',
-            images: { atta: attaImg, rice: riceImg },
             onOrder: (product, kg) => setOrder({ product, kg }),
           });
         })
-        .catch(() => {}); // if the chunk can't load, the page simply has no balance
+        .catch(() => {}); // if the chunk can't load, the page simply goes on without it
     };
 
     if ('IntersectionObserver' in window) {
@@ -71,7 +67,7 @@ const GrainBalance = () => {
 
   return (
     <>
-      <section ref={sectionRef} className="sg-section" id="weigh" aria-labelledby="hm-balance-title" />
+      <section ref={sectionRef} className="hm-chakki" id="chakki-soop" />
 
       {product && (
         <OrderModal
@@ -82,7 +78,7 @@ const GrainBalance = () => {
             id: product.id,
             name: t(product.nameKey),
             packaging: PACKS,
-            defaultPack: PACKS.find((p) => p.startsWith(`${order.kg} `)),
+            defaultPack: order.kg ? PACKS.find((p) => p.startsWith(`${order.kg} `)) : undefined,
             color: product.color,
             icon: product.icon,
           }}
@@ -92,4 +88,4 @@ const GrainBalance = () => {
   );
 };
 
-export default GrainBalance;
+export default ChakkiSoop;

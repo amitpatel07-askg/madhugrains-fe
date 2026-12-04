@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '../../context/LanguageContext';
 import HeroSection from './sections/HeroSection';
 import ProductMarquee from './sections/ProductMarquee';
-import GrainBalance from './sections/GrainBalance';
+import ChakkiSoop from './sections/ChakkiSoop';
 import ProductCategories from './sections/ProductCategories';
 import AboutPreview from './sections/AboutPreview';
 import FarmToHomePromise from './sections/FarmToHomePromise';
@@ -85,7 +85,7 @@ const Home = () => {
       <div className="home-page">
         <HeroSection />
         <ProductMarquee />
-        <GrainBalance />
+        <ChakkiSoop />
         <ProductCategories />
         <AboutPreview />
         <FarmToHomePromise />
