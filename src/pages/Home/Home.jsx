@@ -11,6 +11,7 @@ import FarmToHomePromise from './sections/FarmToHomePromise';
 import WhyChooseUs from './sections/WhyChooseUs';
 import VideoSection from './sections/VideoSection';
 import QuoteSection from './sections/QuoteSection';
+import BlogStrip from './sections/BlogStrip';
 import './Home.css';
 
 // Fades blocks marked .reveal in as they scroll into view (skipped for people who prefer reduced motion).
@@ -59,6 +60,7 @@ const Home = () => {
         <FarmToHomePromise />
         <WhyChooseUs />
         <VideoSection />
+        <BlogStrip />
         <QuoteSection />
       </div>
     </>

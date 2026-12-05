@@ -14,6 +14,8 @@ const SEO = ({
   jsonLd,
   noindex = false,
   keywords,
+  lang = 'en',
+  alternates, // [{ lang: 'en' | 'hi', path }] for a page that exists in both languages
 }) => {
   const url = fullUrl(path);
   const img = fullImage(image);
@@ -21,7 +23,7 @@ const SEO = ({
 
   return (
     <Helmet prioritizeSeoTags>
-      <html lang="en-IN" />
+      <html lang={lang === 'hi' ? 'hi-IN' : 'en-IN'} />
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
@@ -30,6 +32,12 @@ const SEO = ({
         content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
       />
       {!noindex && <link rel="canonical" href={url} />}
+      {!noindex && alternates && alternates.map((a) => (
+        <link key={a.lang} rel="alternate" hrefLang={a.lang === 'hi' ? 'hi-IN' : 'en-IN'} href={fullUrl(a.path)} />
+      ))}
+      {!noindex && alternates && (
+        <link rel="alternate" hrefLang="x-default" href={fullUrl((alternates.find((a) => a.lang === 'en') || alternates[0]).path)} />
+      )}
 
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE_NAME} />
@@ -38,8 +46,8 @@ const SEO = ({
       <meta property="og:description" content={description} />
       <meta property="og:image" content={img} />
       {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
-      <meta property="og:locale" content="en_IN" />
-      <meta property="og:locale:alternate" content="hi_IN" />
+      <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
+      <meta property="og:locale:alternate" content={lang === 'hi' ? 'en_IN' : 'hi_IN'} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />

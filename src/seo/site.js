@@ -28,7 +28,8 @@ export const BUSINESS = {
   nearbyTowns: ['Pipariya', 'Sohagpur', 'Narmadapuram', 'Itarsi', 'Bankhedi', 'Gadarwara', 'Bhopal'],
 };
 
-export const fullUrl = (path = '/') => SITE_URL + (path === '/' ? '/' : path.replace(/\/+$/, ''));
+// Pages pass their canonical form: no trailing slash, except folders such as the blog list ("/blog/").
+export const fullUrl = (path = '/') => SITE_URL + path;
 export const fullImage = (src = DEFAULT_IMAGE) => (src.startsWith('http') ? src : SITE_URL + src);
 
 const postalAddress = () => ({

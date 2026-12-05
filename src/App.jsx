@@ -14,6 +14,8 @@ import Wholesale from './pages/SeoPages/Wholesale';
 import Faq from './pages/SeoPages/Faq';
 import Privacy from './pages/SeoPages/Privacy';
 import NotFound from './pages/SeoPages/NotFound';
+import BlogIndex from './pages/Blog/BlogIndex';
+import BlogPost from './pages/Blog/BlogPost';
 import ChatBot from './components/ChatBot';
 import VisitorPopup from './components/VisitorPopup';
 import LanguagePopup from './components/LanguagePopup/LanguagePopup';
@@ -80,6 +82,8 @@ function App() {
                 <Route path="/wholesale" element={<Wholesale />} />
                 <Route path="/faq" element={<Faq />} />
                 <Route path="/privacy-policy" element={<Privacy />} />
+                <Route path="/blog" element={<BlogIndex />} />
+                <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/philosophy" element={<Philosophy />} />
                 <Route path="/contact" element={<Contact />} />
                 {/* Product pages live at the top level (/chakki-atta); unknown slugs show the not-found page. */}
