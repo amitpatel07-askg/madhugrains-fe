@@ -7,6 +7,7 @@
 // Output (GitHub Pages serves /products from products.html, so addresses keep no trailing slash):
 //   /                -> dist/index.html          /chakki-atta -> dist/chakki-atta.html
 //   /products        -> dist/products.html       unknown address -> dist/404.html (the plain app, marked noindex)
+//   /blog/           -> dist/blog/index.html     /blog/<slug>   -> dist/blog/<slug>.html
 // It also writes dist/sitemap.xml for the same pages.
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -14,6 +15,7 @@ import { existsSync } from 'node:fs';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { ARTICLES, BLOG_PATH } from '../src/blog/posts/index.js';
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const SITE = 'https://madhugrains.com';
@@ -33,6 +35,15 @@ const ROUTES = [
   { path: '/philosophy', priority: '0.5', changefreq: 'monthly' },
   { path: '/contact', priority: '0.7', changefreq: 'monthly' },
   { path: '/privacy-policy', priority: '0.2', changefreq: 'yearly' },
+  { path: BLOG_PATH, priority: '0.7', changefreq: 'weekly' },
+  // Every blog article, in each language, with its other-language twin for the sitemap.
+  ...ARTICLES.map((a) => ({
+    path: a.path,
+    priority: '0.6',
+    changefreq: 'monthly',
+    lastmod: a.post.updated || a.post.date,
+    alternates: { en: `/blog/${a.post.en.slug}`, hi: `/blog/${a.post.hi.slug}` },
+  })),
 ];
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
@@ -118,7 +129,8 @@ if (failed) {
 }
 
 for (const r of results) {
-  const out = r.path === '/' ? join(DIST, 'index.html') : join(DIST, `${r.path.slice(1)}.html`);
+  // "/" and folder pages ("/blog/") are saved as index.html; every other page as <name>.html.
+  const out = r.path.endsWith('/') ? join(DIST, r.path.slice(1), 'index.html') : join(DIST, `${r.path.slice(1)}.html`);
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, r.html);
 }
@@ -129,12 +141,13 @@ await writeFile(join(DIST, '404.html'), shell.replace('<head>', '<head>\n    <me
 const today = new Date().toISOString().slice(0, 10);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${results.map((r) => `  <url>
     <loc>${SITE}${r.path}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${r.lastmod || today}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>${r.image ? `
+    <priority>${r.priority}</priority>${r.alternates ? Object.entries(r.alternates).map(([l, p]) => `
+    <xhtml:link rel="alternate" hreflang="${l}-IN" href="${SITE}${p}" />`).join('') : ''}${r.image ? `
     <image:image><image:loc>${esc(r.image)}</image:loc></image:image>` : ''}
   </url>`).join('\n')}
 </urlset>

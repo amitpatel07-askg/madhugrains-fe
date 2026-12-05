@@ -42,6 +42,7 @@ const Header = () => {
     { path: '/about', label: t('nav.about') },
     { path: '/products', label: t('nav.products') },
     { path: '/wholesale', label: language === 'hi' ? 'थोक' : 'Wholesale' },
+    { path: '/blog/', label: language === 'hi' ? 'ब्लॉग' : 'Blog' },
     { path: '/philosophy', label: t('nav.philosophy') },
     { path: '/contact', label: t('nav.contact') },
   ];

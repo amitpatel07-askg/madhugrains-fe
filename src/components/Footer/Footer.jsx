@@ -25,6 +25,7 @@ const Footer = () => {
     { path: '/philosophy', label: t('footer.ourPhilosophy') },
     { path: '/contact', label: t('footer.contactUs') },
     { path: '/wholesale', label: language === 'hi' ? 'थोक / होलसेल' : 'Wholesale & Bulk' },
+    { path: '/blog/', label: language === 'hi' ? 'ब्लॉग' : 'Blog' },
     { path: '/faq', label: language === 'hi' ? 'सवाल-जवाब' : 'FAQ' },
     { path: '/privacy-policy', label: language === 'hi' ? 'प्राइवेसी पॉलिसी' : 'Privacy Policy' },
   ];

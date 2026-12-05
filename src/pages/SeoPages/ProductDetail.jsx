@@ -9,6 +9,7 @@ import { UI } from '../../seo/pagesText';
 import { BUSINESS, ORG_ID, SITE_URL, breadcrumbSchema, faqSchema, fullImage } from '../../seo/site';
 import { whatsappLink } from '../../lib/api';
 import NotFound from './NotFound';
+import { articlesForProduct } from '../../blog/posts';
 import './seoPages.css';
 
 // One page per product at the top level (/chakki-atta, /long-grain-rice, ...), so each can be found on its own in search.
@@ -129,6 +130,22 @@ const ProductDetail = () => {
           </p>
         </div>
       </section>
+
+      {articlesForProduct(p.slug, lang).length > 0 && (
+        <section className="sp-section">
+          <div className="container sp-narrow">
+            <h2>{lang === 'hi' ? 'काम की बातें' : 'Helpful reads'}</h2>
+            <ul className="sp-reads">
+              {articlesForProduct(p.slug, lang).map((a) => (
+                <li key={a.path}>
+                  <Link to={a.path}>{a.data.title}</Link>
+                  <span>{a.data.excerpt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="sp-section">
         <div className="container">
