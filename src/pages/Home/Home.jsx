@@ -8,7 +8,9 @@ import ChakkiSoop from './sections/ChakkiSoop';
 import ProductCategories from './sections/ProductCategories';
 import AboutPreview from './sections/AboutPreview';
 import FarmToHomePromise from './sections/FarmToHomePromise';
-import WhyChooseUs from './sections/WhyChooseUs';
+import HowToOrder from './sections/HowToOrder';
+import WhoWeSupply from './sections/WhoWeSupply';
+import HomeFaq from './sections/HomeFaq';
 import VideoSection from './sections/VideoSection';
 import QuoteSection from './sections/QuoteSection';
 import BlogStrip from './sections/BlogStrip';
@@ -56,11 +58,13 @@ const Home = () => {
         <ProductMarquee />
         <ChakkiSoop />
         <ProductCategories />
+        <HowToOrder />
+        <WhoWeSupply />
         <AboutPreview />
         <FarmToHomePromise />
-        <WhyChooseUs />
         <VideoSection />
         <BlogStrip />
+        <HomeFaq />
         <QuoteSection />
       </div>
     </>

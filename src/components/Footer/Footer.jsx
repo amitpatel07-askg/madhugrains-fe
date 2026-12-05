@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Phone,
   Mail,
@@ -17,6 +17,8 @@ import './Footer.css';
 const Footer = () => {
   const { t, language } = useLanguage();
   const currentYear = new Date().getFullYear();
+  // The home page ends with its own call-back form, so the CTA band would repeat it.
+  const showCta = useLocation().pathname !== '/';
 
   const quickLinks = [
     { path: '/', label: t('footer.home') },
@@ -41,6 +43,7 @@ const Footer = () => {
   return (
     <footer className="footer">
       {/* Footer Top - CTA Section */}
+      {showCta && (
       <div className="footer-cta">
         <div className="container">
           <div className="footer-cta-content">
@@ -65,6 +68,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      )}
 
       {/* Footer Main */}
       <div className="footer-main">

@@ -115,32 +115,33 @@
 .hm-hero-quote:hover { color: var(--color-primary-green); }
 
 .hm-hero-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 0.7rem 1.6rem;
+  margin-top: 2.1rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(46, 91, 46, 0.12);
 }
 
 .hm-hero-facts li {
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  padding: 0.7rem 1.05rem;
-  border-radius: 14px;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-gray-700);
+}
+
+.hm-hero-fact-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: var(--color-white);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 24px -16px rgba(62, 39, 35, 0.35);
-}
-
-.hm-hero-facts strong {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  line-height: 1;
   color: var(--color-primary-green);
-}
-
-.hm-hero-facts span {
-  font-size: 0.85rem;
-  color: var(--color-gray-600);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 20px -14px rgba(62, 39, 35, 0.45);
 }
 
 /* Visual */
@@ -257,7 +258,8 @@ html[lang='hi'] .hm-hero-title {
   .hm-hero-grid { grid-template-columns: 1fr; }
   .hm-hero-copy { text-align: center; }
   .hm-hero-sub { margin-left: auto; margin-right: auto; }
-  .hm-hero-ctas, .hm-hero-facts { justify-content: center; }
+  .hm-hero-ctas { justify-content: center; }
+  .hm-hero-facts { justify-content: center; }
   .hm-hero-visual { margin: 1rem auto 0; width: min(78%, 420px); }
 }
 
@@ -269,10 +271,9 @@ html[lang='hi'] .hm-hero-title {
   .hm-hero-sub { margin-bottom: 1.5rem; }
   .hm-hero-ctas { justify-content: stretch; }
   .hm-hero-ctas .btn { flex: 1 1 100%; }
-  .hm-hero-facts { justify-content: flex-start; gap: 0.5rem; margin-top: 1.75rem; }
-  .hm-hero-facts li { flex: 1 1 0; flex-direction: column; gap: 0.25rem; padding: 0.7rem 0.75rem; }
-  .hm-hero-facts strong { font-size: 1.35rem; }
-  .hm-hero-facts span { font-size: 0.75rem; line-height: 1.3; }
+  .hm-hero-facts { grid-template-columns: 1fr 1fr; gap: 0.75rem 0.9rem; margin-top: 1.6rem; padding-top: 1.3rem; }
+  .hm-hero-facts li { font-size: 0.85rem; line-height: 1.3; align-items: flex-start; }
+  .hm-hero-fact-icon { width: 30px; height: 30px; }
   .hm-hero-visual { width: 76%; margin-top: 2rem; }
   .hm-hero-thumb { width: 92px; height: 92px; left: -34px; bottom: 30px; border-width: 4px; }
   .hm-hero-float { padding: 0.55rem 0.75rem 0.55rem 0.55rem; gap: 0.55rem; }

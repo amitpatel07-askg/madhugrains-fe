@@ -20,6 +20,8 @@
 .bl-section { padding: clamp(2.2rem, 5vw, 3.5rem) 0; }
 .bl-section--tint { background: var(--color-cream); }
 .bl-grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+/* few cards (home strip, "more to read"): stretch to fill the row instead of leaving an empty column */
+.bl-grid--fit { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 .bl-card { background: #fff; border: 1px solid #eee3c6; border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
 .bl-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -18px rgba(62, 39, 35, 0.5); }
 .bl-card-img { position: relative; display: block; }

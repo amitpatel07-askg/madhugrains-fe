@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tractor, Factory, ShieldCheck, Home, Check, Wheat } from 'lucide-react';
+import { Tractor, Factory, ShieldCheck, Home } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
 import './FarmToHomePromise.css';
 
@@ -12,8 +12,6 @@ const FarmToHomePromise = () => {
     { icon: <ShieldCheck size={26} />, title: t('farmToHome.step3Title'), description: t('farmToHome.step3Desc') },
     { icon: <Home size={26} />, title: t('farmToHome.step4Title'), description: t('farmToHome.step4Desc') },
   ];
-
-  const promises = [1, 2, 3, 4, 5, 6].map((n) => t(`farmToHome.promise${n}`));
 
   return (
     <section className="hm-section hm-journey">
@@ -39,21 +37,6 @@ const FarmToHomePromise = () => {
           ))}
         </ol>
 
-        <div className="hm-promise reveal">
-          <div className="hm-promise-intro">
-            <Wheat size={34} className="hm-promise-wheat" />
-            <h3>{t('farmToHome.promisesTitle')}</h3>
-            <p>{t('home.promiseNote')}</p>
-          </div>
-          <ul className="hm-promise-list">
-            {promises.map((p) => (
-              <li key={p}>
-                <span className="hm-promise-check"><Check size={14} strokeWidth={3} /></span>
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

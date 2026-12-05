@@ -13,6 +13,13 @@
   padding: clamp(4rem, 8vw, 6.5rem) 0;
 }
 
+/* Neighbouring light sections: avoid stacking two full paddings */
+.home-page .hm-products { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.home-page .hm-order { padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+.home-page .bl-section { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.home-page .hm-faq { padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(1rem, 2vw, 1.5rem); }
+.home-page .hm-quote { padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+
 /* Section heading */
 .hm-head {
   max-width: 720px;

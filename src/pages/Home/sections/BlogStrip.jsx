@@ -20,7 +20,7 @@ const BlogStrip = () => {
           <span className="hm-eyebrow">{lang === 'hi' ? 'ब्लॉग' : 'From our blog'}</span>
           <h2 id="home-blog-title" className="hm-title">{lang === 'hi' ? 'रसोई और खेत की काम की बातें' : 'Useful reads for your kitchen'}</h2>
         </header>
-        <div className="bl-grid">
+        <div className="bl-grid bl-grid--fit">
           {list.map((a) => (
             <article key={a.path} className="bl-card">
               <Link to={a.path} className="bl-card-img" tabIndex={-1} aria-hidden="true">

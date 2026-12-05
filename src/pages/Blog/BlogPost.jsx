@@ -189,7 +189,7 @@ const BlogPost = () => {
         <section className="bl-section">
           <div className="container">
             <h2 className="bl-center">{t.more}</h2>
-            <div className="bl-grid">
+            <div className="bl-grid bl-grid--fit">
               {more.map((a) => (
                 <article key={a.path} className="bl-card">
                   <Link to={a.path} className="bl-card-img" tabIndex={-1} aria-hidden="true">

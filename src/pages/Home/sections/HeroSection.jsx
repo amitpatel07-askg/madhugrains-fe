@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowDown, MapPin, Wheat, Sprout } from 'lucide-react';
+import { ArrowRight, ArrowDown, MapPin, Wheat, Sprout, Package, Store, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { whatsappLink } from '../../../lib/api';
 import WaIcon from '../WaIcon';
@@ -9,7 +9,7 @@ import attaImg from '../img/atta.jpg';
 import './HeroSection.css';
 
 const HeroSection = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const goToQuote = (e) => {
     const el = document.getElementById('quote');
@@ -18,10 +18,13 @@ const HeroSection = () => {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  // What a visitor most needs to know at a glance (only plain facts, no claims).
+  const hi = language === 'hi';
   const facts = [
-    { value: '1', label: t('home.factFarm') },
-    { value: '5', label: t('home.factProducts') },
-    { value: '1–25 kg', label: t('home.factPacks') },
+    { icon: Wheat, label: hi ? 'पत्थर की चक्की का आटा' : 'Stone chakki atta' },
+    { icon: Package, label: hi ? '500 ग्राम से 25 किलो तक के पैक' : 'Packs from 500 g to 25 kg' },
+    { icon: Store, label: hi ? 'घर के लिए और थोक में' : 'For homes and wholesale' },
+    { icon: MessageCircle, label: hi ? 'WhatsApp या कॉल पर ऑर्डर' : 'Order on WhatsApp or call' },
   ];
 
   return (
@@ -64,10 +67,10 @@ const HeroSection = () => {
           </a>
 
           <ul className="hm-hero-facts">
-            {facts.map((f) => (
-              <li key={f.label}>
-                <strong>{f.value}</strong>
-                <span>{f.label}</span>
+            {facts.map(({ icon: Icon, label }) => (
+              <li key={label}>
+                <span className="hm-hero-fact-icon"><Icon size={18} /></span>
+                <span>{label}</span>
               </li>
             ))}
           </ul>
