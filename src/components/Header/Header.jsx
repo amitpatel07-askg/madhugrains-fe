@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Languages } from 'lucide-react';
+import { Menu, X, Phone, Languages, ShoppingBag } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useCart } from '../../shop/CartContext';
+import '../../shop/cart.css';
 import './Header.css';
 
 const Header = () => {
@@ -9,6 +11,17 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const { language, toggleLanguage, t } = useLanguage();
+  const cart = useCart();
+  const cartRef = useRef(null);
+
+  // Give the order-list button a little bump whenever something is added.
+  useEffect(() => {
+    const el = cartRef.current;
+    if (!el || !cart.lastAdded) return;
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+  }, [cart.lastAdded]);
 
   // Handle scroll effect
   useEffect(() => {
@@ -97,6 +110,18 @@ const Header = () => {
             {language === 'en' ? 'Get Quote' : 'कोटेशन'}
           </Link>
         </div>
+
+        {/* Order list */}
+        <button
+          type="button"
+          ref={cartRef}
+          className="header-cart"
+          onClick={() => cart.setOpen(true)}
+          aria-label={`${language === 'hi' ? 'ऑर्डर लिस्ट' : 'Order list'}${cart.count ? ` (${cart.count})` : ''}`}
+        >
+          <ShoppingBag size={20} />
+          {cart.count > 0 && <span className="header-cart-badge">{cart.count > 99 ? '99+' : cart.count}</span>}
+        </button>
 
         {/* Mobile Menu Toggle */}
         <button

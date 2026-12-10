@@ -20,6 +20,8 @@ import ChatBot from './components/ChatBot';
 import VisitorPopup from './components/VisitorPopup';
 import LanguagePopup from './components/LanguagePopup/LanguagePopup';
 import { wakeApi } from './lib/api';
+import { CartProvider } from './shop/CartContext';
+import CartDrawer from './shop/CartDrawer';
 import './styles/App.css';
 
 // Admin screens are loaded only when someone opens /admin, so customers never download them.
@@ -44,6 +46,7 @@ function PublicLayout({ children }) {
       <Header />
       <main className="main-content">{children}</main>
       <Footer />
+      <CartDrawer />
       <ChatBot />
       <VisitorPopup />
       <LanguagePopup />
@@ -61,6 +64,7 @@ function App() {
   return (
     <HelmetProvider>
       <LanguageProvider>
+        <CartProvider>
         <div className="app">
           <ScrollToTop />
           {isAdminRoute ? (
@@ -93,6 +97,7 @@ function App() {
             </PublicLayout>
           )}
         </div>
+        </CartProvider>
       </LanguageProvider>
     </HelmetProvider>
   );

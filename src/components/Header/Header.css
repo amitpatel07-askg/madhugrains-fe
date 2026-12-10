@@ -438,8 +438,8 @@
   }
 }
 
-/* With six menu links there is no room for the number beside them on mid-size screens: keep just the phone icon. */
+/* With seven menu links and the order-list button there is no room for the number on mid-size screens: keep just the phone icon. */
 .header-phone { white-space: nowrap; }
-@media (max-width: 1180px) {
+@media (max-width: 1299px) {
   .header-phone span { display: none; }
 }

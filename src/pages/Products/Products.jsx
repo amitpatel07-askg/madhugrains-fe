@@ -8,25 +8,20 @@ import {
   Droplets,
   CircleDot,
   Cookie,
-  Package,
-  Truck,
-  ShieldCheck,
   Phone,
   ArrowRight,
   CheckCircle,
   PlayCircle,
   X,
-  ShoppingCart,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import ProcessJourney from '../../components/ProcessJourney';
-import OrderModal from '../../components/OrderModal';
+import ShopGrid from '../../shop/ShopGrid';
 import './Products.css';
 
 const Products = () => {
   const location = useLocation();
   const [showJourney, setShowJourney] = useState(null); // null or product type
-  const [orderProduct, setOrderProduct] = useState(null); // product to order
   const { t, language } = useLanguage();
 
   // Scroll to product section if hash is present
@@ -44,7 +39,6 @@ const Products = () => {
   const hi = language === 'hi';
   const L = (en, hiText) => (hi ? hiText : en);
   const slugOf = (id) => productById(id)?.slug;
-  const imageOf = (id) => productById(id)?.image;
 
   // Features and uses describe the product and how it is made. No health, nutrition, "fresh", "pure", "natural" or
   // "chemical-free" claims (FSSAI Advertising & Claims Regulations 2018).
@@ -55,7 +49,6 @@ const Products = () => {
       name: t('products.rice'),
       subtitle: t('products.riceSubtitle'),
       description: t('products.riceDesc'),
-      image: imageOf('rice'),
       features: [
         L('Long grain rice', 'लंबे दाने का चावल'),
         L('From our family farm in Bainganiya', 'बैंगनिया के हमारे परिवार के खेत से'),
@@ -73,7 +66,6 @@ const Products = () => {
       name: t('products.atta'),
       subtitle: t('products.attaSubtitle'),
       description: t('products.attaDesc'),
-      image: imageOf('atta'),
       features: [
         L('Ground on a stone chakki', 'पत्थर की चक्की पर पिसा'),
         L('Whole wheat, bran included', 'पूरा गेहूं, चोकर समेत'),
@@ -91,7 +83,6 @@ const Products = () => {
       name: t('products.gramDal'),
       subtitle: t('products.gramDalSubtitle'),
       description: t('products.gramDalDesc'),
-      image: imageOf('gram-dal'),
       features: [
         L('Chana from farms around Bainganiya', 'बैंगनिया के आसपास के खेतों का चना'),
         L('Cleaned and sorted', 'साफ़ और छंटी हुई'),
@@ -109,7 +100,6 @@ const Products = () => {
       name: t('products.besan'),
       subtitle: t('products.besanSubtitle'),
       description: t('products.besanDesc'),
-      image: imageOf('besan'),
       features: [
         L('Ground from chana dal', 'चना दाल से पिसा'),
         L('Fine, smooth texture', 'बारीक और मुलायम'),
@@ -127,7 +117,6 @@ const Products = () => {
       name: t('products.daliya'),
       subtitle: t('products.daliyaSubtitle'),
       description: t('products.daliyaDesc'),
-      image: imageOf('daliya'),
       features: [
         L('Broken wheat from our family farm', 'हमारे परिवार के खेत का टूटा गेहूं'),
         L('Cleaned and sorted', 'साफ़ और छंटा हुआ'),
@@ -180,144 +169,49 @@ const Products = () => {
           <div className="products-hero-pattern"></div>
         </section>
 
-        {/* Quality Promise Banner */}
-        <section className="quality-banner">
+        {/* Shop: category tabs, product cards with pack sizes, and the order list */}
+        <section className="products-shop section">
           <div className="container">
-            <div className="quality-grid">
-              <div className="quality-item">
-                <Package size={24} />
-                <span>{t('products.freshPackaging')}</span>
-              </div>
-              <div className="quality-item">
-                <ShieldCheck size={24} />
-                <span>{t('products.qualityTested')}</span>
-              </div>
-              <div className="quality-item">
-                <Truck size={24} />
-                <span>{t('products.homeDelivery')}</span>
-              </div>
-              <div className="quality-item">
-                <Phone size={24} />
-                <span>{t('products.bulkOrders')}</span>
-              </div>
-            </div>
+            <ShopGrid />
           </div>
         </section>
 
-        {/* Products List */}
-        <section className="products-list section">
+        {/* Short descriptions, each linking to its product page */}
+        <section className="products-about section">
           <div className="container">
-            {products.map((product, index) => (
-              <article
-                key={product.id}
-                id={product.id}
-                className={`product-detail ${index % 2 === 1 ? 'product-reverse' : ''}`}
-              >
-                <div className="product-detail-grid">
-                  {/* Product Image */}
-                  <div className="product-detail-image">
-                    <div className={`product-image-wrapper product-image-${product.color}`}>
-                      <img
-                        src={product.image}
-                        alt={`${product.name} from Madhu Grains, Bainganiya, Madhya Pradesh`}
-                        width="720"
-                        height="560"
-                        loading="lazy"
-                        onError={(e) => {
-                          e.target.style.display = 'none';
-                          e.target.nextSibling.style.display = 'flex';
-                        }}
-                      />
-                      <div className="product-placeholder" style={{ display: 'none' }}>
-                        {product.icon}
-                        <span>{product.name}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Product Content */}
-                  <div className="product-detail-content">
-                    <div className={`product-icon-badge product-icon-${product.color}`}>
-                      {product.icon}
-                    </div>
+            <h2 className="products-about-title">{L('About our products', 'हमारे सामान के बारे में')}</h2>
+            <div className="products-about-grid">
+              {PRODUCT_PAGES.map((pp) => products.find((x) => x.id === pp.id)).filter(Boolean).map((product) => (
+                <article key={product.id} id={product.id} className="products-about-item">
+                  <span className={`product-icon-badge product-icon-${product.color}`}>{product.icon}</span>
+                  <div>
                     <span className="product-subtitle">{product.subtitle}</span>
-                    <h2 className="product-name">
+                    <h3>
                       <Link to={`/${slugOf(product.id)}`}>{product.name}</Link>
-                    </h2>
-                    <p className="product-description">{product.description}</p>
+                    </h3>
+                    <p>{product.description}</p>
+                    <p className="products-about-uses">
+                      <strong>{t('products.perfectFor')}</strong> {product.useCases.join(' · ')}
+                    </p>
                     <Link className="product-more-link" to={`/${slugOf(product.id)}`}>
-                      {L('Full details, uses and questions', 'पूरी जानकारी, उपयोग और सवाल-जवाब')} <ArrowRight size={16} />
+                      {L('Pack sizes, how we make it, questions', 'पैक, कैसे बनता है, सवाल-जवाब')} <ArrowRight size={16} />
                     </Link>
-
-                    {/* Varieties if any */}
-                    {product.varieties && (
-                      <div className="product-varieties">
-                        <h4>Available Varieties:</h4>
-                        <div className="varieties-list">
-                          {product.varieties.map((variety, i) => (
-                            <span key={i} className="variety-tag">
-                              {variety}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Features Grid */}
-                    <div className="product-features-grid">
-                      {product.features.map((feature, i) => (
-                        <div key={i} className="product-feature-item">
-                          <CheckCircle size={16} />
-                          <span>{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-
-
-                    {/* Use Cases */}
-                    <div className="product-use-cases">
-                      <h4>{t('products.perfectFor')}</h4>
-                      <div className="use-cases-list">
-                        {product.useCases.map((useCase, i) => (
-                          <span key={i} className="use-case-tag">
-                            {useCase}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Packaging Options */}
-                    <div className="product-packaging">
-                      <h4>{t('products.availableSizes')}</h4>
-                      <div className="packaging-list">
-                        {product.packaging.map((size, i) => (
-                          <span key={i} className="packaging-tag">
-                            {size}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="product-actions">
-                      <button
-                        className="btn btn-primary"
-                        onClick={() => setOrderProduct(product)}
-                      >
-                        <ShoppingCart size={18} />
-                        {t('products.orderNow')}
-                      </button>
-                      <button
-                        className="btn btn-journey"
-                        onClick={() => setShowJourney(product.journeyType)}
-                      >
-                        <PlayCircle size={18} />
-                        {t('products.watchJourney')}
-                      </button>
-                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
+
+            <div className="products-journeys">
+              <p>{L('Watch the journey from the field to your kitchen:', 'खेत से आपकी रसोई तक का सफ़र देखें:')}</p>
+              <button className="btn btn-journey" onClick={() => setShowJourney('wheat')}>
+                <PlayCircle size={18} />
+                {L('Wheat to atta', 'गेहूं से आटा')}
+              </button>
+              <button className="btn btn-journey" onClick={() => setShowJourney('rice')}>
+                <PlayCircle size={18} />
+                {L('Paddy to rice', 'धान से चावल')}
+              </button>
+            </div>
           </div>
         </section>
 
@@ -384,12 +278,6 @@ const Products = () => {
           </div>
         )}
 
-        {/* Order Modal */}
-        <OrderModal
-          isOpen={!!orderProduct}
-          onClose={() => setOrderProduct(null)}
-          product={orderProduct}
-        />
       </main>
     </>
   );

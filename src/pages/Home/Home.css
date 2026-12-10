@@ -172,3 +172,7 @@ html[lang='hi'] .hm-title {
   .hm-head { text-align: left; margin-left: 0; }
   .hm-head:not(.hm-head--left) .hm-eyebrow::after { display: none; }
 }
+
+/* Moved from the old product grid (ProductCategories.css) when the shop section replaced it. */
+.hm-products { background: var(--color-white); }
+.hm-pill { border-radius: var(--radius-full); }

@@ -1,26 +1,23 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Wheat, Droplets } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import OrderModal from '../../../components/OrderModal';
+import { useCart } from '../../../shop/CartContext';
 import './chakki/chakki.css';
 
-// Same ids, pack names and colours as the product cards, so the order form behaves identically.
+// Same product ids and pack names as the shop cards; the Order button adds the picked pack to the order list.
 const PACKS = ['1 Kg Pack', '5 Kg Pack', '10 Kg Pack', '25 Kg Bulk'];
-const PRODUCTS = {
-  atta: { id: 'atta', nameKey: 'products.atta', color: 'golden', icon: <Wheat size={40} /> },
-  rice: { id: 'rice', nameKey: 'products.rice', color: 'cream', icon: <Droplets size={40} /> },
-};
 
 // "चक्की और सूप": a stone mill grinding atta beside a bamboo winnowing fan tossing rice.
 // The drawing code is loaded only when the section is about to scroll into view.
 const ChakkiSoop = () => {
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
+  const cart = useCart();
   const sectionRef = useRef(null);
   const animRef = useRef(null);
   const langRef = useRef(language);
-  const [order, setOrder] = useState(null);
+  const cartRef = useRef(cart);
 
   langRef.current = language;
+  cartRef.current = cart;
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -33,7 +30,10 @@ const ChakkiSoop = () => {
           if (cancelled || animRef.current) return;
           animRef.current = mount(el, {
             lang: langRef.current,
-            onOrder: (product, kg) => setOrder({ product, kg }),
+            onOrder: (product, kg) => {
+              const pack = (kg && PACKS.find((p) => p.startsWith(`${kg} `))) || '5 Kg Pack';
+              if (product === 'atta' || product === 'rice') cartRef.current.add(product, pack);
+            },
           });
         })
         .catch(() => {}); // if the chunk can't load, the page simply goes on without it
@@ -63,29 +63,7 @@ const ChakkiSoop = () => {
     if (animRef.current) animRef.current.setLang(language);
   }, [language]);
 
-  const product = order && PRODUCTS[order.product];
-
-  return (
-    <>
-      <section ref={sectionRef} className="hm-chakki" id="chakki-soop" />
-
-      {product && (
-        <OrderModal
-          key={`${product.id}-${order.kg || 0}`}
-          isOpen
-          onClose={() => setOrder(null)}
-          product={{
-            id: product.id,
-            name: t(product.nameKey),
-            packaging: PACKS,
-            defaultPack: order.kg ? PACKS.find((p) => p.startsWith(`${order.kg} `)) : undefined,
-            color: product.color,
-            icon: product.icon,
-          }}
-        />
-      )}
-    </>
-  );
+  return <section ref={sectionRef} className="hm-chakki" id="chakki-soop" />;
 };
 
 export default ChakkiSoop;

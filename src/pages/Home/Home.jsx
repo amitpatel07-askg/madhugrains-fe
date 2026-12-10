@@ -5,7 +5,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import HeroSection from './sections/HeroSection';
 import ProductMarquee from './sections/ProductMarquee';
 import ChakkiSoop from './sections/ChakkiSoop';
-import ProductCategories from './sections/ProductCategories';
+import ShopSection from './sections/ShopSection';
 import AboutPreview from './sections/AboutPreview';
 import FarmToHomePromise from './sections/FarmToHomePromise';
 import HowToOrder from './sections/HowToOrder';
@@ -56,8 +56,8 @@ const Home = () => {
       <div className="home-page">
         <HeroSection />
         <ProductMarquee />
+        <ShopSection />
         <ChakkiSoop />
-        <ProductCategories />
         <HowToOrder />
         <WhoWeSupply />
         <AboutPreview />
