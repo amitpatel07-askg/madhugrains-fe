@@ -396,9 +396,9 @@ function view(cssW, cssH, dpr, p) {
   const bottomY = lerp(600, 540, zf) + extra * lerp(0.45, 0.2, zf); // keep the ground clear of the dots and buttons at the bottom
   const w = Math.round(cssW * dpr);
   const h = Math.round(cssH * dpr);
-  // tall phone screens end on the lit sign over the door instead of the road the truck leaves by
   const narrow = clamp((1.1 - cssW / cssH) / 0.6, 0, 1);
-  let camX = camXc(p) - narrow * 440 * ss(seg(p, 0.93, 1));
+  // tall phone screens end on the door and the loaded van instead of the open road
+  let camX = camXc(p) - narrow * 160 * ss(seg(p, 0.93, 1));
   // a narrow screen sees little of the field, so while sowing the camera follows the tractor and then drifts back
   const follow = narrow * ss(seg(p, 0.005, 0.03)) * (1 - ss(seg(p, 0.1, 0.2)));
   if (follow > 0) camX += follow * Math.max(0, Math.min(drillX(p) - 60, 1300) - camX);
@@ -863,9 +863,10 @@ function plantRow(ctx, v, p, t, r, k, wind) {
 }
 
 /* ------------------------------------------------------------------ objects in the scene at progress p */
-function truckState(p) {
-  const x = lerp(MILL_X0 + 820, MILL_X0 + 1700, ss(seg(p, 0.94, 1.0)));
-  return { x, k: 0.93, wheel: x / 22 };
+// The delivery van waits beside the mill, loaded; at the very end the page lifts a pack out of it (see anchor()).
+const TRUCK = { x: MILL_X0 + 820, k: 0.93, cargo: [14, -88] };
+function truckState() {
+  return { x: TRUCK.x, k: TRUCK.k, wheel: 0 };
 }
 
 function sceneObjects(v, p, t) {
@@ -1134,6 +1135,7 @@ export function mount(host, opts = {}) {
   let visible = true;
   let ready = false;
   let dead = false;
+  let paused = false;
   const t0 = performance.now();
   // slow device: if frames keep taking too long, draw with fewer pixels (down to 1 per CSS pixel)
   let quality = 1;
@@ -1172,10 +1174,10 @@ export function mount(host, opts = {}) {
         size();
       }
     }
-    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+    if (visible && !paused && !document.hidden) raf = requestAnimationFrame(frame);
   };
   const kick = () => {
-    if (!raf && !dead && visible && !document.hidden) {
+    if (!raf && !dead && visible && !paused && !document.hidden) {
       last = 0;
       raf = requestAnimationFrame(frame);
     }
@@ -1203,6 +1205,18 @@ export function mount(host, opts = {}) {
   return {
     setProgress(p) {
       target = clamp(p, 0, 1);
+      kick();
+    },
+    // Where the van's load is on screen right now, in CSS pixels from the canvas' top left, and how many CSS pixels
+    // one unit is there. The page starts the flying pack from here.
+    anchor() {
+      const v = view(cssW, cssH, 1, shown);
+      const [x, y] = proj(v, TRUCK.x + TRUCK.cargo[0], TRUCK.k, TRUCK.cargo[1]);
+      return { x, y, unit: v.PZ * TRUCK.k, w: cssW, h: cssH };
+    },
+    // Stop drawing while something covers the whole canvas.
+    setPaused(on) {
+      paused = !!on;
       kick();
     },
     destroy() {
