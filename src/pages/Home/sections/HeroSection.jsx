@@ -4,8 +4,8 @@ import { ArrowRight, ArrowDown, MapPin, Wheat, Sprout, Package, Store, MessageCi
 import { useLanguage } from '../../../context/LanguageContext';
 import { whatsappLink } from '../../../lib/api';
 import WaIcon from '../WaIcon';
-import heroImg from '../img/hero-grains.jpg';
-import attaImg from '../img/atta.jpg';
+import heroImg from '../img/hero-grains.webp';
+import attaImg from '../img/atta.webp';
 import './HeroSection.css';
 
 const HeroSection = () => {

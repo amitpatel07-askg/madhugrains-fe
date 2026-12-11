@@ -1,14 +1,21 @@
 import React, { useState } from 'react';
-import { Wheat, Disc, Package, MessageCircle, LayoutGrid } from 'lucide-react';
+import { Wheat, Disc, Package, MessageCircle, LayoutGrid, Milk } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import ProductCard from './ProductCard';
-import { CATEGORIES, SHOP_PRODUCTS, shopProduct } from './catalog';
+import { CATEGORIES, SHOP_PRODUCTS, SOON_PRODUCTS, shopProduct } from './catalog';
 import './shop.css';
 
+// Small 320 px pictures (about 15 KB) for the round tab icons, not the full photos.
 const TAB_IMAGE = {
-  flour: () => shopProduct('atta')?.image,
-  rice: () => shopProduct('rice')?.image,
-  dal: () => shopProduct('gram-dal')?.image,
+  flour: () => shopProduct('atta')?.thumb,
+  rice: () => shopProduct('rice')?.thumb,
+  dal: () => shopProduct('gram-dal')?.thumb,
+};
+const TAB_ICON = { bulk: Package, dairy: Milk };
+
+const SOON_HEAD = {
+  en: ['Coming soon', 'Ghee and milk', 'Not on sale yet. Tap “Tell me when it comes” and we will message you on WhatsApp when they are ready.'],
+  hi: ['जल्द आ रहा है', 'घी और दूध', 'अभी बिक्री शुरू नहीं हुई। “आने पर मुझे बताएं” दबाएं, तैयार होते ही हम आपको WhatsApp पर बताएंगे।'],
 };
 
 const TRUST = [
@@ -25,6 +32,8 @@ const ShopGrid = ({ showTrust = true }) => {
   const [cat, setCat] = useState('all');
 
   const list = cat === 'all' || cat === 'bulk' ? SHOP_PRODUCTS : SHOP_PRODUCTS.filter((p) => p.category === cat);
+  const soon = cat === 'all' || cat === 'dairy' ? SOON_PRODUCTS : [];
+  const head = SOON_HEAD[lang];
 
   return (
     <div className="shop">
@@ -44,20 +53,38 @@ const ShopGrid = ({ showTrust = true }) => {
                 <img src={img} alt="" width="34" height="34" loading="lazy" />
               ) : (
                 <span className="shop-tab-dot" aria-hidden="true">
-                  {c.key === 'bulk' ? <Package size={17} /> : <LayoutGrid size={17} />}
+                  {React.createElement(TAB_ICON[c.key] || LayoutGrid, { size: 17 })}
                 </span>
               )}
               {c[lang]}
+              {c.soon && <span className="shop-tab-soon">{lang === 'hi' ? 'जल्द' : 'Soon'}</span>}
             </button>
           );
         })}
       </div>
 
-      <div className="shop-grid">
-        {list.map((p) => (
-          <ProductCard key={`${p.id}-${cat === 'bulk' ? 'bulk' : 'std'}`} product={p} startPack={cat === 'bulk' ? '25 Kg Bulk' : undefined} />
-        ))}
-      </div>
+      {list.length > 0 && (
+        <div className="shop-grid">
+          {list.map((p) => (
+            <ProductCard key={`${p.id}-${cat === 'bulk' ? 'bulk' : 'std'}`} product={p} startPack={cat === 'bulk' ? '25 Kg Bulk' : undefined} />
+          ))}
+        </div>
+      )}
+
+      {soon.length > 0 && (
+        <>
+          <div className={`shop-soon-head${list.length ? '' : ' is-alone'}`}>
+            <span className="shop-soon-kicker">{head[0]}</span>
+            <h3>{head[1]}</h3>
+            <p>{head[2]}</p>
+          </div>
+          <div className="shop-grid shop-grid--soon">
+            {soon.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </>
+      )}
 
       {showTrust && (
         <div className="shop-trust">

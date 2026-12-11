@@ -5,7 +5,7 @@ import SEO from '../../components/SEO';
 import NotFound from '../SeoPages/NotFound';
 import RichText, { plain } from '../../blog/RichText';
 import { ARTICLES, BLOG_PATH, articleBySlug } from '../../blog/posts';
-import { blogImage } from '../../blog/blogImages';
+import { blogImage, blogPhoto } from '../../blog/blogImages';
 import { productBySlug } from '../../seo/productPages';
 import { SITE_URL, ORG_ID, fullImage, breadcrumbSchema, faqSchema } from '../../seo/site';
 import { whatsappLink } from '../../lib/api';
@@ -123,7 +123,7 @@ const BlogPost = () => {
         </header>
 
         <div className="container bl-narrow">
-          <img className="bl-cover" src={img} alt={data.title} width="860" height="480" />
+          <img className="bl-cover" src={blogPhoto(post.image)} alt={data.title} width="860" height="480" />
           <div className="bl-body">
             {data.body.map((b, i) => <Block key={i} b={b} />)}
           </div>
@@ -175,7 +175,7 @@ const BlogPost = () => {
             <div className="bl-products">
               {products.map((p) => (
                 <Link key={p.slug} to={`/${p.slug}`} className="bl-product">
-                  <img src={p.image} alt="" width="160" height="120" loading="lazy" />
+                  <img src={p.thumb || p.image} alt="" width="160" height="120" loading="lazy" />
                   <span>{p[lang].name}</span>
                   <small>{t.view} →</small>
                 </Link>
@@ -193,7 +193,7 @@ const BlogPost = () => {
               {more.map((a) => (
                 <article key={a.path} className="bl-card">
                   <Link to={a.path} className="bl-card-img" tabIndex={-1} aria-hidden="true">
-                    <img src={blogImage(a.post.image)} alt="" width="480" height="300" loading="lazy" />
+                    <img src={blogPhoto(a.post.image)} alt="" width="480" height="300" loading="lazy" />
                   </Link>
                   <div className="bl-card-body">
                     <h3><Link to={a.path}>{a.data.title}</Link></h3>

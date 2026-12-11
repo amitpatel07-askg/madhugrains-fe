@@ -6,6 +6,17 @@ import riceImg from '../pages/Home/img/rice.jpg';
 import dalImg from '../pages/Home/img/gram-dal.jpg';
 import besanImg from '../pages/Home/img/besan.jpg';
 import daliyaImg from '../pages/Home/img/daliya.jpg';
+// Light WebP copies for showing on the page (the JPG above stays for Google and link previews).
+import attaPhoto from '../pages/Home/img/atta.webp';
+import attaThumb from '../pages/Home/img/atta-sm.webp';
+import ricePhoto from '../pages/Home/img/rice.webp';
+import riceThumb from '../pages/Home/img/rice-sm.webp';
+import dalPhoto from '../pages/Home/img/gram-dal.webp';
+import dalThumb from '../pages/Home/img/gram-dal-sm.webp';
+import besanPhoto from '../pages/Home/img/besan.webp';
+import besanThumb from '../pages/Home/img/besan-sm.webp';
+import daliyaPhoto from '../pages/Home/img/daliya.webp';
+import daliyaThumb from '../pages/Home/img/daliya-sm.webp';
 
 const SMALL_PACKS = ['500g Pack', '1 Kg Pack', '5 Kg Pack', '25 Kg Bulk'];
 const BIG_PACKS = ['1 Kg Pack', '5 Kg Pack', '10 Kg Pack', '25 Kg Bulk'];
@@ -16,6 +27,8 @@ export const PRODUCT_PAGES = [
     id: 'atta',
     color: 'golden',
     image: attaImg,
+    photo: attaPhoto,
+    thumb: attaThumb,
     packs: BIG_PACKS,
     en: {
       name: 'Chakki Atta',
@@ -90,6 +103,8 @@ export const PRODUCT_PAGES = [
     id: 'rice',
     color: 'cream',
     image: riceImg,
+    photo: ricePhoto,
+    thumb: riceThumb,
     packs: BIG_PACKS,
     en: {
       name: 'Long Grain Rice',
@@ -150,6 +165,8 @@ export const PRODUCT_PAGES = [
     id: 'gram-dal',
     color: 'yellow',
     image: dalImg,
+    photo: dalPhoto,
+    thumb: dalThumb,
     packs: SMALL_PACKS,
     en: {
       name: 'Chana Dal',
@@ -194,6 +211,8 @@ export const PRODUCT_PAGES = [
     id: 'besan',
     color: 'brown',
     image: besanImg,
+    photo: besanPhoto,
+    thumb: besanThumb,
     packs: SMALL_PACKS,
     en: {
       name: 'Besan',
@@ -238,6 +257,8 @@ export const PRODUCT_PAGES = [
     id: 'daliya',
     color: 'golden',
     image: daliyaImg,
+    photo: daliyaPhoto,
+    thumb: daliyaThumb,
     packs: SMALL_PACKS,
     en: {
       name: 'Daliya',

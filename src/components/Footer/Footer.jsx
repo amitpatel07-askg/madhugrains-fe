@@ -79,7 +79,7 @@ const Footer = () => {
               <div className="footer-logo">
                 <div className="footer-logo-icon">
                   <img
-                    src="/images/logo.png"
+                    src="/images/logo.webp"
                     alt="Madhu Grains Logo"
                   />
                 </div>

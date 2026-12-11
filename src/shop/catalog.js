@@ -85,19 +85,92 @@ export const CATEGORIES = [
   { key: 'rice', en: 'Rice', hi: 'चावल' },
   { key: 'dal', en: 'Dal', hi: 'दाल' },
   { key: 'bulk', en: '25 kg bulk', hi: '25 किलो बोरी' },
+  { key: 'dairy', en: 'Ghee & Milk', hi: 'घी और दूध', soon: true },
 ];
 
-// '5 Kg Pack' -> { en: '5 kg', hi: '5 किलो', kg: 5 }
+// ── COMING SOON: ghee and milk ──────────────────────────────────────────────────────────────────────────
+// Shown on the shop with a "Coming soon" label and a "Tell me when it comes" WhatsApp button; they cannot be added
+// to the order list and have no product page yet. To launch one: give it a product page in src/seo/productPages.js,
+// add its prices above, and remove it from this list.
+// Keep the wording plain: no A2, desi-breed, bilona, "pure" or health claims unless they are true and allowed.
+const GHEE_PACKS = ['500 ml', '1 Litre', '5 Litre'];
+const MILK_PACKS = ['500 ml', '1 Litre'];
+const MILK_LINE = { en: 'Delivery area to be announced', hi: 'किन इलाकों में मिलेगा, जल्द बताएंगे' };
+
+export const SOON_PRODUCTS = [
+  {
+    id: 'cow-ghee',
+    kind: 'ghee',
+    fill: 'cow',
+    packs: GHEE_PACKS,
+    tone: '#A8480C',
+    tint: '#FBE8C4',
+    en: { name: 'Cow Ghee' },
+    hi: { name: 'गाय का घी' },
+    line: { en: 'Made from cow milk', hi: 'गाय के दूध से बना' },
+  },
+  {
+    id: 'buffalo-ghee',
+    kind: 'ghee',
+    fill: 'buffalo',
+    packs: GHEE_PACKS,
+    tone: '#7A1F2B',
+    tint: '#F5E7E0',
+    en: { name: 'Buffalo Ghee' },
+    hi: { name: 'भैंस का घी' },
+    line: { en: 'Made from buffalo milk', hi: 'भैंस के दूध से बना' },
+  },
+  {
+    id: 'cow-milk',
+    kind: 'milk',
+    fill: 'cow',
+    packs: MILK_PACKS,
+    tone: '#1E5AA0',
+    tint: '#E3ECF7',
+    en: { name: 'Cow Milk' },
+    hi: { name: 'गाय का दूध' },
+    line: MILK_LINE,
+  },
+  {
+    id: 'buffalo-milk',
+    kind: 'milk',
+    fill: 'buffalo',
+    packs: MILK_PACKS,
+    tone: '#22655A',
+    tint: '#E1EFEA',
+    en: { name: 'Buffalo Milk' },
+    hi: { name: 'भैंस का दूध' },
+    line: MILK_LINE,
+  },
+].map((p) => ({ ...p, soon: true, category: 'dairy', tag: { en: 'Coming soon', hi: 'जल्द आ रहा है' } }));
+// ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// '5 Kg Pack' -> { en: '5 kg', hi: '5 किलो', kg: 5 };  '1 Litre' -> { en: '1 litre', hi: '1 लीटर', litres: 1, liquid: true }
 export function packInfo(pack) {
-  const m = /^(\d+)\s*(g|kg)/i.exec(pack.replace(/\s+/g, ' '));
+  const m = /^(\d+(?:\.\d+)?)\s*(ml|kg|g|l(?:itre|tr)?)\b/i.exec(pack.replace(/\s+/g, ' '));
   const n = m ? Number(m[1]) : 1;
-  const grams = m && m[2].toLowerCase() === 'g';
+  const unit = m ? m[2].toLowerCase() : 'kg';
+  if (unit === 'ml' || unit[0] === 'l') {
+    const ml = unit === 'ml';
+    return {
+      key: pack,
+      liquid: true,
+      litres: ml ? n / 1000 : n,
+      bulk: false,
+      en: ml ? `${n} ml` : `${n} litre`,
+      hi: ml ? `${n} मिली` : `${n} लीटर`,
+      badge: ml ? `${n} ml` : `${n} L`,
+    };
+  }
+  const grams = unit === 'g';
+  const en = grams ? `${n} g` : `${n} kg`;
   return {
     key: pack,
     kg: grams ? n / 1000 : n,
     bulk: /bulk/i.test(pack),
-    en: grams ? `${n} g` : `${n} kg`,
+    en,
     hi: grams ? `${n} ग्राम` : `${n} किलो`,
+    badge: en,
   };
 }
 
@@ -109,4 +182,5 @@ export const mrpOf = (id, pack) => MRP[id]?.[pack] ?? null;
 export const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 
 // Default pack to show on a card: the most common household size.
-export const defaultPack = (p) => p.packs.find((k) => /^5\s*kg/i.test(k)) || p.packs[0];
+export const defaultPack = (p) =>
+  p.packs.find((k) => (p.soon ? /^1\s*litre/i : /^5\s*kg/i).test(k)) || p.packs[0];

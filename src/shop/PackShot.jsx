@@ -1,8 +1,10 @@
 import React, { useId, useMemo } from 'react';
 import { packInfo } from './catalog';
+import { Bottle, DairyDefs, EN_FONT, HI_FONT, Jar, LOGO, Tin } from './dairyShapes';
 
-// A drawn pack picture (pouch for 500 g–10 kg, woven sack for 25 kg) in the product's colour, showing the weight
-// the visitor picked. Stands in for real pack photos until those exist.
+// A drawn pack picture in the product's colour, showing the size the visitor picked: a pouch for 500 g–10 kg, a woven
+// sack for 25 kg, and for the coming-soon dairy products a ghee jar, a 5 litre ghee tin or a milk bottle.
+// Stands in for real pack photos until those exist. Drawn in the page itself, so it adds no download.
 
 const NAMES = {
   atta: { hi: 'चक्की आटा', en: 'CHAKKI ATTA' },
@@ -59,8 +61,6 @@ function GrainPattern({ id, kind }) {
   );
 }
 
-const HI_FONT = "'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', 'Kohinoor Devanagari', sans-serif";
-const EN_FONT = "'Inter', 'Segoe UI', Arial, sans-serif";
 
 const POUCH = 'M66 34 H254 C258 120 262 220 262 300 Q262 334 230 338 H90 Q58 334 58 300 C58 220 62 120 66 34 Z';
 const SACK = 'M60 56 Q58 40 76 42 L244 42 Q262 40 260 56 C264 150 268 250 268 318 Q268 346 242 348 L78 348 Q52 346 52 318 C52 250 56 150 60 56 Z';
@@ -83,7 +83,7 @@ function Pouch({ uid, p, info }) {
       <path d="M254 58 l7 4 -7 4" fill="none" stroke="#5a3d1f" strokeOpacity="0.35" strokeWidth="1.2" />
 
       {/* label */}
-      <image href="/images/logo.png" x="124" y="78" width="72" height="63" />
+      <image href={LOGO} x="124" y="78" width="72" height="63" />
       <rect x="70" y="150" width="180" height="66" fill={p.tone} />
       <rect x="70" y="153" width="180" height="1" fill="#E7C46A" opacity="0.8" />
       <rect x="70" y="212" width="180" height="1" fill="#E7C46A" opacity="0.8" />
@@ -131,7 +131,7 @@ function Sack({ uid, p, info }) {
         <path d="M54 64 H266" stroke="#B5AC97" strokeWidth="1" strokeOpacity="0.6" />
         {/* print */}
         <g opacity="0.92">
-          <image href="/images/logo.png" x="124" y="80" width="72" height="63" />
+          <image href={LOGO} x="124" y="80" width="72" height="63" />
           <text x="160" y="196" textAnchor="middle" fontFamily={HI_FONT} fontWeight="700" fontSize={hiSize} fill={p.tone}>
             {name.hi}
           </text>
@@ -159,11 +159,25 @@ function Sack({ uid, p, info }) {
   );
 }
 
+// How big each shape is drawn for a given size, and how wide its shadow is.
+function shapeFor(product, info) {
+  if (product.kind === 'ghee') {
+    if (info.litres >= 5) return { shape: 'tin', scale: 1, shadow: 106 };
+    return { shape: 'jar', scale: info.litres < 1 ? 0.8 : 0.92, shadow: 92 };
+  }
+  if (product.kind === 'milk') return { shape: 'bottle', scale: info.litres < 1 ? 0.8 : 0.94, shadow: 80 };
+  if (info.bulk) return { shape: 'sack', scale: 1, shadow: 118 };
+  // Bigger packs are drawn a little bigger, so changing the weight visibly changes the pack.
+  return { shape: 'pouch', scale: Math.min(1, 0.8 + Math.log10(info.kg * 10 + 1) * 0.1), shadow: 104 };
+}
+
+const SHAPES = { pouch: Pouch, sack: Sack, jar: Jar, tin: Tin, bottle: Bottle };
+
 const PackShot = ({ product, pack, className = '', title }) => {
   const uid = `pk${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const info = packInfo(pack || product.packs[0]);
-  // Bigger packs are drawn a little bigger, so changing the weight visibly changes the pack.
-  const scale = info.bulk ? 1 : Math.min(1, 0.8 + Math.log10(info.kg * 10 + 1) * 0.1);
+  const { shape, scale, shadow } = shapeFor(product, info);
+  const Shape = SHAPES[shape];
   return (
     <svg
       className={`packshot ${className}`}
@@ -199,7 +213,7 @@ const PackShot = ({ product, pack, className = '', title }) => {
           <rect width="4" height="2" fill="#8C8370" opacity="0.07" />
           <rect width="2" height="4" fill="#fff" opacity="0.16" />
         </pattern>
-        <GrainPattern id={`${uid}-grain`} kind={product.grain || 'flour'} />
+        {product.kind ? <DairyDefs uid={uid} p={product} /> : <GrainPattern id={`${uid}-grain`} kind={product.grain || 'flour'} />}
         <filter id={`${uid}-paper`} x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n" />
           <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0" />
@@ -215,9 +229,9 @@ const PackShot = ({ product, pack, className = '', title }) => {
         </clipPath>
       </defs>
 
-      <ellipse cx="160" cy="352" rx={info.bulk ? 118 : 104 * scale} ry="11" fill="#2b1d0e" opacity="0.28" filter={`url(#${uid}-blur)`} />
-      <g className="packshot-body" key={info.bulk ? 'sack' : 'pouch'} style={{ transform: `scale(${scale})` }}>
-        {info.bulk ? <Sack uid={uid} p={product} info={info} /> : <Pouch uid={uid} p={product} info={info} />}
+      <ellipse cx="160" cy="352" rx={shadow * scale} ry="11" fill="#2b1d0e" opacity="0.28" filter={`url(#${uid}-blur)`} />
+      <g className="packshot-body" key={shape} style={{ transform: `scale(${scale})` }}>
+        <Shape uid={uid} p={product} info={info} />
       </g>
     </svg>
   );

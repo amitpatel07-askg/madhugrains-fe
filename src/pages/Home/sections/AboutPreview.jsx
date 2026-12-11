@@ -2,8 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Heart, Users } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
-import farmImg from '../img/about-farm.jpg';
-import familyImg from '../img/about-story.jpg';
+import farmImg from '../img/about-farm.webp';
+import familyImg from '../img/about-story.webp';
 import './AboutPreview.css';
 
 const AboutPreview = () => {

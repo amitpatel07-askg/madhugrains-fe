@@ -92,7 +92,7 @@ const Wholesale = () => {
           <div className="sp-others">
             {PRODUCT_PAGES.map((p) => (
               <Link key={p.slug} to={`/${p.slug}`} className="sp-other">
-                <img src={p.image} alt="" width="160" height="120" loading="lazy" />
+                <img src={p.thumb || p.image} alt="" width="160" height="120" loading="lazy" />
                 <span>{p[lang].name}</span>
                 <small>{p.packs.join(' · ').replace(/ Pack/g, '').replace(' Bulk', ' bulk')}</small>
               </Link>

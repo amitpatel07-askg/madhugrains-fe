@@ -4,7 +4,7 @@ import { ChevronRight, Clock } from 'lucide-react';
 import SEO from '../../components/SEO';
 import { useLanguage } from '../../context/LanguageContext';
 import { ARTICLES, BLOG_PATH } from '../../blog/posts';
-import { blogImage } from '../../blog/blogImages';
+import { blogPhoto } from '../../blog/blogImages';
 import { SITE_URL, ORG_ID, breadcrumbSchema } from '../../seo/site';
 import './blog.css';
 
@@ -78,7 +78,7 @@ const BlogIndex = () => {
           {list.map((a) => (
             <article key={a.path} className="bl-card" lang={a.lang === 'hi' ? 'hi' : 'en'}>
               <Link to={a.path} className="bl-card-img" tabIndex={-1} aria-hidden="true">
-                <img src={blogImage(a.post.image)} alt="" width="480" height="300" loading="lazy" />
+                <img src={blogPhoto(a.post.image)} alt="" width="480" height="300" loading="lazy" />
                 <span className="bl-lang">{a.lang === 'hi' ? 'हिंदी' : 'English'}</span>
               </Link>
               <div className="bl-card-body">

@@ -190,7 +190,7 @@ function ProductView({ page }) {
           <div className="pdp-gallery">
             <div className="pdp-stage" style={{ '--tint': p.tint }}>
               {view === 'pack' && <PackShot product={p} pack={pack} className="pdp-pack" title={`${p.en.name} ${info.en}`} />}
-              {view === 'photo' && <img src={p.image} alt={`${p.en.name} by Madhu Grains`} width="720" height="562" />}
+              {view === 'photo' && <img src={p.photo || p.image} alt={`${p.en.name} by Madhu Grains`} width="720" height="562" />}
               {view === 'video' && p.video && (
                 <video src={p.video} controls autoPlay muted playsInline loop preload="none" aria-label={t.video} />
               )}
@@ -202,12 +202,12 @@ function ProductView({ page }) {
                 <span>{t.pack}</span>
               </button>
               <button type="button" role="tab" aria-selected={view === 'photo'} className={view === 'photo' ? 'is-on' : ''} onClick={() => setView('photo')}>
-                <img src={p.image} alt="" width="96" height="75" loading="lazy" />
+                <img src={p.thumb || p.image} alt="" width="96" height="75" loading="lazy" />
                 <span>{t.photo}</span>
               </button>
               {p.video && (
                 <button type="button" role="tab" aria-selected={view === 'video'} className={`pdp-thumb-video${view === 'video' ? ' is-on' : ''}`} onClick={() => setView('video')}>
-                  <img src={p.image} alt="" width="96" height="75" loading="lazy" />
+                  <img src={p.thumb || p.image} alt="" width="96" height="75" loading="lazy" />
                   <Play size={22} aria-hidden="true" />
                   <span>{t.video}</span>
                 </button>

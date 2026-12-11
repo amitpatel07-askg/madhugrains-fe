@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { ARTICLES, BLOG_PATH } from '../../../blog/posts';
-import { blogImage } from '../../../blog/blogImages';
+import { blogPhoto } from '../../../blog/blogImages';
 import '../../Blog/blog.css';
 
 // The three newest blog articles in the visitor's language, linking into the blog.
@@ -24,7 +24,7 @@ const BlogStrip = () => {
           {list.map((a) => (
             <article key={a.path} className="bl-card">
               <Link to={a.path} className="bl-card-img" tabIndex={-1} aria-hidden="true">
-                <img src={blogImage(a.post.image)} alt="" width="480" height="300" loading="lazy" />
+                <img src={blogPhoto(a.post.image)} alt="" width="480" height="300" loading="lazy" />
               </Link>
               <div className="bl-card-body">
                 <h3><Link to={a.path}>{a.data.title}</Link></h3>

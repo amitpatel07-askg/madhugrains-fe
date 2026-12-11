@@ -5,7 +5,7 @@ import ChatMessage from './ChatMessage';
 import LeadCaptureForm from './LeadCaptureForm';
 import useSpeechRecognition from './useSpeechRecognition';
 import useTTS from './useTTS';
-import logoImage from '../../assets/images/chatbot-logo.png';
+import logoImage from '../../assets/images/chatbot-logo.webp';
 import './ChatBot.css';
 
 import { API_URL, whatsappLink } from '../../lib/api';

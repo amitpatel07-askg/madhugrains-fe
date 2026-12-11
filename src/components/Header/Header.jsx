@@ -67,7 +67,7 @@ const Header = () => {
         <Link to="/" className="header-logo">
           <div className="logo-icon">
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Madhu Grains Logo"
             />
           </div>

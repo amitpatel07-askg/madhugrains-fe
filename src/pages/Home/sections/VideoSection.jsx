@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
-import poster from '../img/video-poster.jpg';
+import poster from '../img/video-poster.webp';
 import './VideoSection.css';
 
 const VideoSection = () => {
