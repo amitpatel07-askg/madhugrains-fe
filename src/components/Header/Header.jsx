@@ -50,13 +50,14 @@ const Header = () => {
     };
   }, [isMenuOpen]);
 
+  // Philosophy is linked from the footer only: with "Our Difference" added there is no room for it up here.
   const navLinks = [
     { path: '/', label: t('nav.home') },
     { path: '/about', label: t('nav.about') },
     { path: '/products', label: t('nav.products') },
+    { path: '/our-difference', label: language === 'hi' ? 'हमारी खासियत' : 'Our Difference' },
     { path: '/wholesale', label: language === 'hi' ? 'थोक' : 'Wholesale' },
     { path: '/blog/', label: language === 'hi' ? 'ब्लॉग' : 'Blog' },
-    { path: '/philosophy', label: t('nav.philosophy') },
     { path: '/contact', label: t('nav.contact') },
   ];
 

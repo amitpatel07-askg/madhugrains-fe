@@ -30,6 +30,7 @@ const ROUTES = [
   { path: '/besan', priority: '0.8', changefreq: 'monthly' },
   { path: '/daliya', priority: '0.8', changefreq: 'monthly' },
   { path: '/wholesale', priority: '0.9', changefreq: 'monthly' },
+  { path: '/our-difference', priority: '0.8', changefreq: 'monthly' },
   { path: '/faq', priority: '0.7', changefreq: 'monthly' },
   { path: '/about', priority: '0.6', changefreq: 'monthly' },
   { path: '/philosophy', priority: '0.5', changefreq: 'monthly' },

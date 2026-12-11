@@ -107,6 +107,7 @@
   border-radius: var(--radius-md);
   transition: all var(--transition-fast);
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-link::after {
@@ -361,6 +362,11 @@
   .mobile-overlay {
     display: none;
   }
+
+  /* Seven links must fit on one line next to the actions, in English and Hindi */
+  .nav-link {
+    padding: var(--spacing-2) 0.8rem;
+  }
 }
 
 @media (min-width: 1200px) {
@@ -369,7 +375,7 @@
   }
 
   .nav-link {
-    padding: var(--spacing-2) var(--spacing-5);
+    padding: var(--spacing-2) var(--spacing-4);
     font-size: var(--text-base);
   }
 }

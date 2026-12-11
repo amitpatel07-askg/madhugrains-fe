@@ -1,10 +1,12 @@
 import React from 'react';
-import { Tractor, Factory, ShieldCheck, Home } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Tractor, Factory, ShieldCheck, Home, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
+import { DIFFERENCE_PATH, DIFFERENCE_TEXT } from '../../Difference/differenceText';
 import './FarmToHomePromise.css';
 
 const FarmToHomePromise = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const steps = [
     { icon: <Tractor size={26} />, title: t('farmToHome.step1Title'), description: t('farmToHome.step1Desc') },
@@ -37,6 +39,11 @@ const FarmToHomePromise = () => {
           ))}
         </ol>
 
+        <div className="hm-center">
+          <Link to={DIFFERENCE_PATH} className="hm-link">
+            {DIFFERENCE_TEXT[language === 'hi' ? 'hi' : 'en'].homeLink} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );
