@@ -6,15 +6,17 @@
      (Header.css .header-scrolled), which it always is here: stick the stage right under it. */
   --dj-top: calc(var(--header-height) - 10px);
   --dj-n: 7;
+  --dj-fin: 1.4; /* the order panel after the drawing: FIN in Journey.jsx */
   --dj-side: max(1.5rem, calc((100% - var(--container-max)) / 2 + var(--container-padding)));
   position: relative;
-  height: calc(var(--dj-n) * 90vh + 100vh);
-  height: calc(var(--dj-n) * 90svh + 100svh);
+  height: calc(var(--dj-n) * 90vh + 100vh + var(--dj-fin) * 100vh);
+  height: calc(var(--dj-n) * 90svh + 100svh + var(--dj-fin) * 100svh);
   background: var(--color-cream);
   scroll-margin-top: var(--dj-top);
 }
 
 .dj-stage {
+  --fq: 0;
   position: sticky;
   top: var(--dj-top);
   height: calc(100vh - var(--dj-top));
@@ -365,3 +367,25 @@
   .dj-item:nth-child(even) .dj-item-pic { order: 2; }
   .dj-item-text { padding: 0; }
 }
+
+/* ---------- the order panel at the end ---------- */
+.dj-dots,
+.dj-caps {
+  transition: opacity 0.3s ease;
+}
+
+.dj-stage.is-fin .dj-dots,
+.dj-stage.is-fin .dj-caps,
+.dj-stage.is-fin .dj-skip,
+.dj-stage.is-fin .dj-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dj-stage.is-fin .dj-bar { z-index: 6; }
+
+.dj-dot--order {
+  color: var(--color-primary-green-dark);
+}
+
+.dj-dot--order svg { flex-shrink: 0; }

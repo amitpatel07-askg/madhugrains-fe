@@ -81,6 +81,22 @@ export const DIFFERENCE_TEXT = {
     ctaAll: 'All products',
     // Small link on the home page.
     homeLink: 'See how our atta is made',
+    // The order panel at the end of the journey: a pack lifts out of the van and the visitor can book an order.
+    order: {
+      dot: 'Order',
+      eyebrow: 'Straight from our chakki',
+      title: 'Book your order',
+      packLabel: 'Choose pack size',
+      qty: 'Quantity',
+      less: 'One less',
+      more: 'One more',
+      add: 'Add to order list',
+      added: (n) => `Added · ${n} in your list`,
+      wa: 'Order on WhatsApp',
+      waMsg: (w, n) => `Hello Madhu Grains, I want to order Chakki Atta, ${w} × ${n}.`,
+      note: 'Delivery or pick-up, confirmed with you on call.',
+      details: 'Full product details',
+    },
   },
   hi: {
     navLabel: 'हमारी खासियत',
@@ -109,5 +125,20 @@ export const DIFFERENCE_TEXT = {
     waText: 'नमस्ते मधु ग्रेन्स, मुझे चक्की आटा मंगाना है।',
     ctaAll: 'सभी सामान',
     homeLink: 'देखें हमारा आटा कैसे बनता है',
+    order: {
+      dot: 'ऑर्डर',
+      eyebrow: 'सीधे हमारी चक्की से',
+      title: 'अपना ऑर्डर बुक करें',
+      packLabel: 'पैक का वज़न चुनें',
+      qty: 'मात्रा',
+      less: 'एक कम',
+      more: 'एक ज़्यादा',
+      add: 'ऑर्डर लिस्ट में जोड़ें',
+      added: (n) => `जुड़ गया · लिस्ट में ${n}`,
+      wa: 'WhatsApp पर ऑर्डर करें',
+      waMsg: (w, n) => `नमस्ते मधु ग्रेन्स, मुझे चक्की आटा ${w} × ${n} ऑर्डर करना है।`,
+      note: 'डिलीवरी या पिक-अप, फ़ोन पर आपसे पक्का करके।',
+      details: 'पूरी जानकारी देखें',
+    },
   },
 };

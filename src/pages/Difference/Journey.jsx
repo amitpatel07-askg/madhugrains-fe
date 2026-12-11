@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronsDown, ArrowDown } from 'lucide-react';
+import { ChevronsDown, ArrowDown, ShoppingBag } from 'lucide-react';
 import { CHAPTERS } from './differenceText';
+import JourneyOrder from './JourneyOrder';
 import './journey.css';
 
 // "Field to atta" journey. A tall section with a sticky stage: scrolling through the section moves the drawing
@@ -14,6 +15,17 @@ const REDUCED = '(prefers-reduced-motion: reduce)';
 const prefersReduced = () => typeof window !== 'undefined' && !!window.matchMedia?.(REDUCED).matches;
 
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+// After the drawing ends (p = 1) the section scrolls on for FIN stage heights more (see --dj-fin in journey.css):
+// a pack lifts out of the van and the order panel comes in. q is the progress through that part.
+const FIN = 1.4;
+const ORDER = CHAPTERS.length; // index of the extra "Order" step in the dots
+function scrollGeometry(sectionH, stageH) {
+  const range = Math.max(0, sectionH - stageH);
+  const fin = Math.min(range * 0.4, stageH * FIN);
+  return { range, fin, jr: range - fin };
+}
 const chapterAt = (p) => {
   for (let i = CHAPTERS.length - 1; i > 0; i -= 1) if (p >= CHAPTERS[i].p0) return i;
   return 0;
@@ -52,24 +64,73 @@ function JourneyScroll({ lang, text, afterId, onFail }) {
   const barRef = useRef(null);
   const hintRef = useRef(null);
   const animRef = useRef(null);
+  const finRef = useRef(null);
+  const slotRef = useRef(null);
+  const packRef = useRef(null);
   const pRef = useRef(0);
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
 
-  // p = 0 when the stage first sticks under the header, 1 when it lets go at the end of the section.
+  // The pack flies from the van's load (the engine tells where that is on screen) to its place in the order panel,
+  // growing on the way, with a little lift and a turn.
+  const flyPack = useCallback((q) => {
+    const pack = packRef.current;
+    const slot = slotRef.current;
+    const stage = stageRef.current;
+    if (!pack || !slot || !stage) return;
+    if (q <= 0) {
+      pack.style.opacity = '0';
+      return;
+    }
+    const e = easeInOut(clamp01((q - 0.03) / 0.42));
+    const st = stage.getBoundingClientRect();
+    const sr = slot.getBoundingClientRect();
+    if (!sr.width) return;
+    const fx = sr.left - st.left + sr.width / 2;
+    const fy = sr.top - st.top + sr.height / 2;
+    const a = animRef.current && animRef.current.anchor ? animRef.current.anchor() : null;
+    const ax = a ? a.x : st.width * 0.72;
+    const ay = a ? a.y : st.height * 0.82;
+    const s0 = a ? Math.min(0.6, Math.max(0.03, (46 * a.unit) / sr.width)) : 0.08;
+    const lift = Math.sin(Math.PI * e) * st.height * 0.1;
+    const x = ax + (fx - ax) * e;
+    const y = ay + (fy - ay) * e - lift;
+    const sc = s0 + (1 - s0) * e;
+    pack.style.transform = `translate(${(x - fx).toFixed(1)}px, ${(y - fy).toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${(-12 * (1 - e)).toFixed(2)}deg)`;
+    pack.style.opacity = String(Math.min(1, q / 0.04));
+  }, []);
+
+  // p = 0 when the stage first sticks under the header, 1 when the drawing ends; then q runs 0 → 1 through the
+  // order panel, and the stage lets go at the end of the section.
   const update = useCallback(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
     if (!section || !stage) return;
     const s = section.getBoundingClientRect();
     const t = stage.getBoundingClientRect();
-    const range = s.height - t.height;
-    const p = range > 0 ? clamp01((t.top - s.top) / range) : 0;
+    const { fin, jr } = scrollGeometry(s.height, t.height);
+    const y = t.top - s.top;
+    const p = jr > 0 ? clamp01(y / jr) : 0;
+    const q = fin > 0 ? clamp01((y - jr) / fin) : 0;
     pRef.current = p;
-    if (animRef.current) animRef.current.setProgress(p);
+    if (animRef.current) {
+      animRef.current.setProgress(p);
+      if (animRef.current.setPaused) animRef.current.setPaused(q > 0.45);
+    }
     if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
     if (hintRef.current) hintRef.current.classList.toggle('is-gone', p >= 0.02);
-    const i = chapterAt(p);
+    stage.style.setProperty('--fq', q.toFixed(4));
+    stage.classList.toggle('is-fin', q > 0.12);
+    const fe = finRef.current;
+    if (fe) {
+      const on = q > 0.5;
+      if (fe.classList.contains('is-on') !== on) {
+        fe.classList.toggle('is-on', on);
+        fe.inert = !on;
+      }
+    }
+    flyPack(q);
+    const i = q > 0.12 ? ORDER : chapterAt(p);
     if (i !== activeRef.current) {
       activeRef.current = i;
       setActive(i);
@@ -90,6 +151,11 @@ function JourneyScroll({ lang, text, afterId, onFail }) {
       if (raf) cancelAnimationFrame(raf);
     };
   }, [update]);
+
+  // The order panel cannot be reached with the keyboard until it is on screen.
+  useEffect(() => {
+    if (finRef.current && !finRef.current.classList.contains('is-on')) finRef.current.inert = true;
+  }, []);
 
   // Load and start the engine when the section is about one screen away.
   useEffect(() => {
@@ -133,17 +199,22 @@ function JourneyScroll({ lang, text, afterId, onFail }) {
     };
   }, [onFail]);
 
-  // Scroll so the drawing lands just inside chapter i.
+  // Scroll so the drawing lands just inside chapter i (or, for the last dot, on the order panel).
   const goTo = (i) => {
     const section = sectionRef.current;
     const stage = stageRef.current;
     if (!section || !stage) return;
-    const ch = CHAPTERS[i];
-    const p = Math.min(ch.p0 + 0.015, (ch.p0 + ch.p1) / 2);
-    const range = section.offsetHeight - stage.offsetHeight;
+    const { fin, jr } = scrollGeometry(section.offsetHeight, stage.offsetHeight);
+    let y;
+    if (i >= ORDER) {
+      y = jr + fin * 0.75;
+    } else {
+      const ch = CHAPTERS[i];
+      y = Math.min(ch.p0 + 0.015, (ch.p0 + ch.p1) / 2) * jr;
+    }
     const stickTop = parseFloat(getComputedStyle(stage).top) || 0;
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: Math.round(sectionTop - stickTop + p * range), behavior: 'smooth' });
+    window.scrollTo({ top: Math.round(sectionTop - stickTop + y), behavior: 'smooth' });
   };
 
   return (
@@ -195,7 +266,19 @@ function JourneyScroll({ lang, text, afterId, onFail }) {
               <span className="dj-dot-label" aria-hidden="true">{ch[lang].step}</span>
             </button>
           ))}
+          <button
+            type="button"
+            className={`dj-dot dj-dot--order${active === ORDER ? ' is-active' : ''}`}
+            aria-label={text.order.title}
+            aria-current={active === ORDER ? 'step' : undefined}
+            onClick={() => goTo(ORDER)}
+          >
+            <ShoppingBag size={15} aria-hidden="true" />
+            <span className="dj-dot-label" aria-hidden="true">{text.order.dot}</span>
+          </button>
         </div>
+
+        <JourneyOrder lang={lang} text={text} mode="scroll" finRef={finRef} slotRef={slotRef} packRef={packRef} />
       </div>
     </section>
   );
@@ -283,6 +366,7 @@ function JourneyList({ lang, text, stills }) {
             </li>
           ))}
         </ol>
+        <JourneyOrder lang={lang} text={text} mode="static" />
       </div>
     </section>
   );
