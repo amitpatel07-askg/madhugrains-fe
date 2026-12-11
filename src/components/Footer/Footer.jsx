@@ -24,6 +24,7 @@ const Footer = () => {
     { path: '/', label: t('footer.home') },
     { path: '/about', label: t('footer.aboutUs') },
     { path: '/products', label: t('footer.ourProducts') },
+    { path: '/our-difference', label: language === 'hi' ? 'हमारी खासियत' : 'Our Difference' },
     { path: '/philosophy', label: t('footer.ourPhilosophy') },
     { path: '/contact', label: t('footer.contactUs') },
     { path: '/wholesale', label: language === 'hi' ? 'थोक / होलसेल' : 'Wholesale & Bulk' },
