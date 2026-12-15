@@ -283,3 +283,6 @@
 @media (prefers-reduced-motion: reduce) {
   .pdp-bar { transition: none; }
 }
+
+/* Link to the atta calculator (chakki atta page only), above the wholesale link. */
+.pdp-calc { display: flex; width: fit-content; margin-bottom: 0.6rem; }

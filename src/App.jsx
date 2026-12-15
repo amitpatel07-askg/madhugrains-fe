@@ -10,6 +10,7 @@ import Products from './pages/Products/Products';
 import Philosophy from './pages/Philosophy/Philosophy';
 import Contact from './pages/Contact/Contact';
 import Difference from './pages/Difference/Difference';
+import AttaCalculator from './pages/AttaCalculator/AttaCalculator';
 import ProductDetail from './pages/SeoPages/ProductDetail';
 import Wholesale from './pages/SeoPages/Wholesale';
 import Faq from './pages/SeoPages/Faq';
@@ -85,6 +86,7 @@ function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/products" element={<Products />} />
                 <Route path="/our-difference" element={<Difference />} />
+                <Route path="/atta-calculator" element={<AttaCalculator />} />
                 <Route path="/wholesale" element={<Wholesale />} />
                 <Route path="/faq" element={<Faq />} />
                 <Route path="/privacy-policy" element={<Privacy />} />

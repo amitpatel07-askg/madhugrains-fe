@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  ArrowRight, ChevronRight, MessageCircle, Phone, Plus, Minus, Check, Play, Wheat, Package, Truck, ShoppingBag,
+  ArrowRight, Calculator, ChevronRight, MessageCircle, Phone, Plus, Minus, Check, Play, Wheat, Package, Truck, ShoppingBag,
 } from 'lucide-react';
 import SEO from '../../components/SEO';
 import { useLanguage } from '../../context/LanguageContext';
@@ -267,6 +267,13 @@ function ProductView({ page }) {
               ))}
             </ul>
 
+            {p.id === 'atta' && (
+              <Link className="sp-textlink pdp-calc" to="/atta-calculator">
+                <Calculator size={16} aria-hidden="true" />
+                {lang === 'hi' ? 'महीने का आटा कितना लगेगा? हिसाब लगाइए' : 'How much atta a month? Work it out'}
+                <ArrowRight size={16} />
+              </Link>
+            )}
             <Link className="sp-textlink" to="/wholesale">
               {ui.bulk} <ArrowRight size={16} />
             </Link>
